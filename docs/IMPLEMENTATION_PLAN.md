@@ -48,7 +48,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T2 · Status, availability, time (15 min)
 
-**Status:** In review
+**Status:** Done
 
 - `status.ts`: `deriveStatus(event, now)` with a 2-hour live window; `cancelled` comes from the API.
 - `availability.ts`: `availabilityLabel` returns `{ label, fill, tone }` exactly as in the ARCHITECTURE.md availability table.
@@ -75,12 +75,14 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T3 · Search, filters, sort, stats (15 min)
 
-**Status:** Not started
+**Status:** In review
 
 - `search.ts`: `normaliseText` and `buildIndex`. The query is split into tokens combined with AND. Type matches whole words; zone and city match fuzzily.
 - `filters.ts`: the reducer (`setQuery`, `toggleStatus`, `toggleType`, `setCity`, `setSort`, `clear`). Default state: Live + Upcoming, all cities, all types, sorted by date.
 - `applyFilters` and `sortEvents`.
 - `stats.ts`: facet counts by status (every filter except status).
+
+**Decision:** Type chips are single-select: tapping the selected type returns to all types. Spots left sorts live and upcoming with a known count first (most spots first), then Unknown and TBC, then past, then cancelled. An empty status selection matches nothing. Fuse uses threshold 0.3, and a hit counts only when its score is at most 0.45.
 
 **Acceptance (tests):**
 - "run" returns no brunch events.
@@ -203,3 +205,7 @@ Shipped the validation layer: a lenient Zod `RawEvent`, the strict `Event` type,
 ### 2026-12-11 · T2
 
 Shipped `deriveStatus`, `availabilityLabel`, and the timezone formatters. `now` is epoch milliseconds. The live window is 2 hours, and cancelled still wins. Availability follows the table order, with 80% inclusive, so evt_712 (5 of 6) is "1 left · Almost full" and "1 spot left" is a synthetic 3 of 4. Relative time is calendar days in the event's zone: days, then weeks, then months, then years. evt_813 is Saturday 27 March 2027, 21:30 São Paulo time, which is "in 3 months" from the reference instant (106 days; the week count is 15, but weeks stop at 34 days). The placeholder screen now renders those two lines through `time.ts`. No timezone library.
+
+### 2026-12-11 · T3
+
+Shipped search, filters, sort and status facets as pure functions. The Fuse index covers the 35 distinct zones, not every event. A token matches a whole type word or a zone or city whose score is at most 0.45, and tokens combine with AND. Type selection is single-select. Spots left puts bookable events first, then Unknown and TBC, then past, then cancelled. `statusCounts` ignores the status selection and keeps the city, type and search. The placeholder also shows `normaliseText('Zürich · Malasaña')` as "zurich · malasana" so Hermes `normalize` can be checked. Debounce and the screen reducer stay in T5.

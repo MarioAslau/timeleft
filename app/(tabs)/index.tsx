@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import type { Event } from '@/src/domain/types';
+import { normaliseText } from '@/src/domain/search';
 import { formatDetailDate, formatDetailTime } from '@/src/domain/time';
+import type { Event } from '@/src/domain/types';
 import { colors, spacing, type } from '@/src/theme/tokens';
 
 const REFERENCE_NOW_MS = Date.parse('2026-12-11T12:00:00Z');
@@ -21,11 +22,18 @@ const SPIKE_EVENT: Event = {
 };
 
 function spikeLines(): string[] {
+  const lines: string[] = [];
   try {
-    return [formatDetailDate(SPIKE_EVENT), formatDetailTime(SPIKE_EVENT, REFERENCE_NOW_MS)];
+    lines.push(formatDetailDate(SPIKE_EVENT), formatDetailTime(SPIKE_EVENT, REFERENCE_NOW_MS));
   } catch (error) {
-    return [error instanceof Error ? error.message : 'Intl timeZone failed'];
+    lines.push(error instanceof Error ? error.message : 'Intl timeZone failed');
   }
+  try {
+    lines.push(normaliseText('Zürich · Malasaña'));
+  } catch (error) {
+    lines.push(error instanceof Error ? error.message : 'normalize failed');
+  }
+  return lines;
 }
 
 export default function EventsScreen() {
