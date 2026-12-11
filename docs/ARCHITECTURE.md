@@ -34,7 +34,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   - `now ≥ start + 2h` → `past`
 - **Why:** The API's status is stale. 22 events marked "upcoming" fall between 11 Nov and 11 Dec 2026, and 7 events marked "past" have future dates.
 - **Assumption:** There's no duration in the data, so the live window is a fixed **2 hours** for every type.
-- **`now`:** Every domain function takes `now` as a parameter. That keeps them pure and makes the tests deterministic. The screen reads `now` on render, on pull-to-refresh and when the screen comes into focus. A `useNow()` hook that ticks every 60 seconds is P2.
+- **`now`:** Every domain function takes `now` as epoch milliseconds, the same unit as `Event.startsAtMs`. That keeps them pure and makes the tests deterministic. The screen reads `now` on render, on pull-to-refresh and when the screen comes into focus. A `useNow()` hook that ticks every 60 seconds is P2.
 
 ### ADR-5: Locations keyed by ID; times shown in the event's local time
 - **Decision:** City filters use `city.id`, and zones display as "Soho, London". A static map from city ID to IANA timezone (`src/domain/time.ts`) formats every time, and every weekday and "Today"/"Tomorrow", in the event's own timezone.
@@ -52,7 +52,8 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   | 7 | New York | America/New_York | 14 | Lisboa | Europe/Lisbon |
 
 - **Unmapped city:** show the time in UTC with a "UTC" label.
-- **Risk:** Hermes support for `Intl.DateTimeFormat({ timeZone })` is checked in T0. If it fails, use a JS timezone library.
+- **Formatting:** `zonedParts` uses `Intl.DateTimeFormat('en-US', { timeZone }).formatToParts`. Weekday and month names come from our own arrays, so Hermes and Node match, and en-GB's "Sept" never appears. There is no timezone library.
+- **Risk:** Hermes support for `Intl.DateTimeFormat({ timeZone })` passed in T0 (`Sat 27 Mar at 21:30`). T2 checks `formatToParts` on the same event. If that fails, parse `format()` output. Still no timezone library.
 - **Revisit when:** the API returns a timezone (or a local time) for each event.
 
 ### ADR-6: Search filters the list; it doesn't rank it
@@ -94,7 +95,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   - **Top bar:** "‹ Events" back link, and a share icon button (`accessibilityLabel="Share event"`).
   - **Ended banner** for past events: "This event has ended · Details are shown for reference."
   - **Header:** type icon tile, type as the title, status badge, and "Zone, City".
-  - **When:** "Sunday 13 December 2026", then "18:30 Madrid time · in 2 days". The "17:30 your time (London)" line (shown when the device's timezone differs) is **P1**.
+  - **When:** "Sunday 13 December 2026", then "18:30 Madrid time · in 2 days". Relative time uses calendar days in the event's timezone: today, tomorrow or yesterday, then "in N days" up to 6 days, weeks up to 34 days, months up to 364 days, then years. A live event reads "today". The "17:30 your time (London)" line (shown when the device's timezone differs) is **P1**.
   - **Where:** zone, then "City, Country".
   - **Availability:** a large headline ("41 spots left"), a bar, and "19 of 60 booked". For past events: headline "19 of 60 booked", subline "Bookings closed".
   - **Bottom button:** "Share with a friend". There's no Book button: booking is out of scope.
@@ -163,6 +164,8 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 | 0 spots left (including overbooked once clamped) | "Full" | ink, 100% |
 | ≥ 80% booked | "8 left · Almost full" | coral |
 | Otherwise | "41 spots left" / "1 spot left" | ink |
+
+Rows are checked from top to bottom, and the first match wins. 80% is inclusive, so 32 of 40 is "Almost full". Every real event with one spot left is 5 of 6, so it reads "1 left · Almost full". "1 spot left" is only the row below 80%, and no real record reaches it.
 
 **Copy for each state:**
 
