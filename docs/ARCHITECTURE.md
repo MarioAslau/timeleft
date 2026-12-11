@@ -77,7 +77,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
      - Multi-select; the default is Live + Upcoming.
      - Selected: black fill, white text, and a ✓ in the corner. Unselected: white with a border.
      - Counts are facet counts: every active filter except status.
-  2. **Type chips:** "All types" plus types derived from the data (dinner, drink, run, brunch). Single-select, like the city chips: tapping the selected type returns to all types. `other` gets no chip.
+  2. **Type chips:** "All types" plus types derived from the data, ordered by how many events use them (Dinner, Run, Drink, then Brunch; ties are alphabetical). Single-select, like the city chips: tapping the selected type returns to all types. `other` gets no chip.
   3. **Result row:** "612 events" on the left; a "Date | Spots left" segmented sort on the right.
 - **Rows:** a FlashList of memoised `EventCard`s, each a single pressable that opens `event/[id]`.
 - **Sort by date:** Live, then Upcoming (soonest first), then Past (most recent first), then Cancelled.
@@ -112,7 +112,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 ### ADR-11: Testing strategy
 - **Domain unit tests (Jest):** normalisation (one test per rule), status, availability (including every label string), time formatting, search, filters/sort and stats. Fixtures are the real bad records copied from the payload.
 - **Contract test:** run `normaliseEvents` over the committed real payload and assert 1,200 in, 1,192 out, plus the issue counts by kind.
-- **One screen test (RNTL):** typing in the search box updates the result count and rows. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
+- **Screen tests (RNTL):** the list's loading, error, empty and populated states, plus typing "brixton", toggling Past, choosing London, and clearing filters. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
 - **Not tested, and why:** navigation, deep links and share are verified by hand with commands in the README. E2E testing (Maestro) is a next step.
 
 ### ADR-12: Design tokens from the Timeleft palette
@@ -175,7 +175,7 @@ Rows are checked from top to bottom, and the first match wins. 80% is inclusive,
 | Loading | (skeleton: 4 tiles, chips, 5 cards; header shows disabled search) | none | none |
 | Error | Couldn't load events | Check your connection and try again. | Try again (primary) |
 | Empty feed | No events yet | New events are added every week. Pull down to refresh, or check back soon. | Refresh (secondary) |
-| No results | No events match these filters | Nothing for "‹query›" in ‹city›. Try another spelling, or clear your filters. | Clear filters (secondary) |
+| No results | No events match these filters | Drops the missing part: `Nothing for "x" in London.`, `Nothing for "x".`, `Nothing in London.`, or `Nothing matches these filters.` Then `Try another spelling, or clear your filters.` when there is search text, otherwise `Try clearing your filters.` | Clear filters (secondary) |
 | Not found | Event not found | This link may be out of date, or the event is no longer listed. | Browse events (primary) |
 
 ---

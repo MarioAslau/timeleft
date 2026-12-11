@@ -5,7 +5,7 @@ import { join } from 'path';
 import { DEFAULT_FILTERS, applyFilters, type FilterContext, type FilterState } from '../filters';
 import { normaliseEvents } from '../normalise';
 import { buildIndex, searchIds } from '../search';
-import { statusCounts } from '../stats';
+import { statusCounts, cityOptions, typeOptions } from '../stats';
 import { deriveStatus } from '../status';
 import type { Event, EventStatus } from '../types';
 
@@ -50,5 +50,18 @@ describe('statusCounts', () => {
     const counts = statusCounts(events, state, ctx);
     const sum = ALL.reduce((total, status) => total + counts[status], 0);
     expect(sum).toBe(applyFilters(events, { ...state, statuses: ALL }, ctx).length);
+  });
+});
+
+describe('filter options', () => {
+  it('orders types by count and leaves out other', () => {
+    expect(typeOptions(events)).toEqual(['dinner', 'run', 'drink', 'brunch']);
+  });
+
+  it('orders cities by id', () => {
+    const cities = cityOptions(events);
+    expect(cities.map((city) => city.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(cities[0]).toEqual({ id: 1, name: 'Paris' });
+    expect(cities[13]).toEqual({ id: 14, name: 'Lisboa' });
   });
 });

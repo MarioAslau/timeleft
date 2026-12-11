@@ -97,7 +97,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T4 · Data hook, list and EventCard (20 min)
 
-**Status:** In review
+**Status:** Done (merged in PR #5)
 
 - `useEvents()`: TanStack Query, where the `queryFn` runs fetch + `normaliseEvents`.
 - The **fixed header** from the design: "Events" title and search field. City chips come in T5.
@@ -120,7 +120,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T5 · Filters UI: tiles, chips, sort, no results (15 min)
 
-**Status:** Not started
+**Status:** In review
 
 - **Fixed header:** city chips (single-select, "All cities" first, by ID) below the search field. A clear (×) button appears in the search field when it has text. Search is debounced at about 200 ms.
 - **List header (memoised):**
@@ -129,6 +129,8 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
   - Result count with the "Date | Spots left" segmented sort.
 - **No results:** the tiles stay visible with zero counts, then `StateView` "No events match these filters" with a "Clear filters" button.
 - **Accessibility:** every tile, chip and segment has `accessibilityRole="button"` and `accessibilityState={{ selected }}`. Tile labels read "Upcoming, 612 events". All are at least 44 pt.
+
+**Decision:** Type chips follow the event count: Dinner, Run, Drink, then Brunch. `other` has no chip. The no-results body drops a missing query or city, so it reads `Nothing for "x" in London.`, `Nothing for "x".`, `Nothing in London.`, or `Nothing matches these filters.`. With search text it continues `Try another spelling, or clear your filters.`; otherwise `Try clearing your filters.`. "Clear filters" also clears the field. The × button clears the search at once, without waiting for the debounce.
 
 **Acceptance:**
 - RNTL screen test (mocked fetch): typing "brixton" reduces the result count and rows to Brixton events.
@@ -215,3 +217,7 @@ Shipped search, filters, sort and status facets as pure functions. The Fuse inde
 ### 2026-12-11 · T4
 
 Replaced the placeholder with the Events list. `fetchEvents` loads the public fixture, normalises it, and reports every data issue before the cache stores `Event[]`. The screen shows a skeleton, then Live and Upcoming cards soonest first, with an error state and an empty state. Search is on screen and does not filter yet. Cards do not open a detail screen yet. Android draws the type's initial in the icon tile because SF Symbols are iOS-only.
+
+### 2026-12-11 · T5
+
+Wired the filter reducer into the Events screen. Search waits about 200 ms, and the × clears it at once. City chips sit in the fixed header, "All cities" first. The scrolling header has the status tiles, type chips ordered by how many events use them, the result count, and the Date or Spots left sort. A filter that matches nothing keeps the tiles on screen and shows "No events match these filters".
