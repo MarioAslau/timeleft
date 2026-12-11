@@ -1,0 +1,58 @@
+---
+description: Pull request creation for the Timeleft event discovery app. Use when writing a PR title, body, or gh pr create.
+alwaysApply: false
+---
+
+# Pull requests
+
+Small focused PRs, one per ticket in `docs/IMPLEMENTATION_PLAN.md`. Conventional Commit titles. Every section below filled in. Target `main`. Merge with a merge commit, not a squash, so each ticket's commits stay visible.
+
+## Title
+
+`<type>[optional scope]: <description>`. Imperative, specific, under 72 characters.
+
+Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
+
+| Good | Bad |
+|------|-----|
+| `feat(events): add status chips and stats summary` | `Add some stuff` |
+| `fix(validation): recover city from zone id` | `fixing bug` |
+| `test(search): cover accent folding and typo tolerance` | `tests` |
+
+## Branch
+
+`<type>/T<nn>-<short-kebab-description>`, matching the ticket. Example: `feat/T0-scaffold`. Lowercase. No force push after the first review; add commits instead.
+
+## Body
+
+Fill every section. There is no separate template file. Use Yarn commands, never `npx` or `npm`.
+
+- **Description.** What changed and why. Name the constraint or trade-off when one drove the design, and link the relevant ADR in `docs/ARCHITECTURE.md`.
+- **Changelog.** User-facing lines in past participle (`Added`, `Fixed`), or `CHANGELOG entry: null` when nothing user-facing changed.
+- **Related.** `Fixes: #N` or `Closes: #N` when a GitHub issue exists. Otherwise `Refs: T<nn>` and `docs/IMPLEMENTATION_PLAN.md`.
+- **Acceptance criteria.** Copy the ticket's criteria from `docs/IMPLEMENTATION_PLAN.md` and tick each one this PR meets.
+- **Manual testing.** Gherkin: `Scenario`, `Given`, `When`, `Then`. One scenario per path, including the failure path (API error, empty results, bad data, unknown event id).
+- **Screenshots.** Required when UI changes. Say which states (loading, error, empty, populated), and leave the item unchecked until images are attached.
+- **Pre-merge checklist.** Include every item. Check it when it passed or does not apply, and say why it does not apply. Leave it unchecked when it is still open.
+
+## Checklist
+
+- [ ] Title follows the format above
+- [ ] `yarn tsc --noEmit`, `yarn expo lint`, and `yarn test` passed
+- [ ] UI changes were run in Expo Go on the iOS simulator or Android emulator
+- [ ] Validation changes keep the real-payload contract test passing, and any new data rule has a unit test
+- [ ] Routing, share, or deep-link changes were tested with `yarn dlx uri-scheme open "exp://127.0.0.1:8081/--/event/<id>" --ios`, warm and cold start
+- [ ] Only Expo Go compatible dependencies were added, with `yarn expo install`
+- [ ] No secrets, API keys, or tokens in the diff or the description
+- [ ] `docs/ARCHITECTURE.md` updated if a decision changed
+- [ ] `docs/IMPLEMENTATION_PLAN.md` matches what shipped
+- [ ] Author ran the manual scenarios
+- [ ] Screenshots attached for UI changes, or the section says there is no UI change
+
+## Opening the PR
+
+Create it as a draft assigned to the author. Mark it ready only after the checks passed, the manual scenarios were run, and the checklist is filled in honestly. Do not push or open the PR unless asked.
+
+```bash
+gh pr create --title "feat(events): add status chips and stats summary" --assignee @me --draft --base main
+```
