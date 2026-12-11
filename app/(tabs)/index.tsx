@@ -1,22 +1,30 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import type { Event } from '@/src/domain/types';
+import { formatDetailDate, formatDetailTime } from '@/src/domain/time';
 import { colors, spacing, type } from '@/src/theme/tokens';
 
-const SAO_PAULO_SPIKE = new Date('2027-03-28T00:30:00Z');
+const REFERENCE_NOW_MS = Date.parse('2026-12-11T12:00:00Z');
 
-function formatSaoPauloSpike(): string {
+const SPIKE_EVENT: Event = {
+  id: 'evt_813',
+  type: 'dinner',
+  startsAtMs: Date.parse('2027-03-28T00:30:00Z'),
+  zone: {
+    id: 13,
+    name: 'Pinheiros',
+    city: { id: 5, name: 'São Paulo', country: { id: 3, name: 'Brazil' } },
+  },
+  booked: 5,
+  capacity: 8,
+  cancelled: false,
+};
+
+function spikeLines(): string[] {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'America/Sao_Paulo',
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    }).format(SAO_PAULO_SPIKE);
+    return [formatDetailDate(SPIKE_EVENT), formatDetailTime(SPIKE_EVENT, REFERENCE_NOW_MS)];
   } catch (error) {
-    return error instanceof Error ? error.message : 'Intl timeZone failed';
+    return [error instanceof Error ? error.message : 'Intl timeZone failed'];
   }
 }
 
@@ -24,7 +32,11 @@ export default function EventsScreen() {
   return (
     <View testID="events-screen" style={styles.screen}>
       <Text style={styles.title}>Events</Text>
-      <Text style={styles.spike}>{formatSaoPauloSpike()}</Text>
+      {spikeLines().map((line) => (
+        <Text key={line} style={styles.spike}>
+          {line}
+        </Text>
+      ))}
     </View>
   );
 }

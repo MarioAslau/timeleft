@@ -1,5 +1,13 @@
 export type EventStatus = 'live' | 'upcoming' | 'past' | 'cancelled';
 
+export type AvailabilityTone = 'ink' | 'almostFull' | 'past' | 'unknown';
+
+export type Availability = {
+  label: string;
+  fill: number;
+  tone: AvailabilityTone;
+};
+
 export type Country = {
   id: number;
   name: string;

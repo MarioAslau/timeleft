@@ -34,7 +34,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T1 · Validation layer (20 min)
 
-**Status:** In review
+**Status:** Done
 
 - `src/api/schema.ts`: Zod `RawEvent`, with every field nullish.
 - `src/domain/types.ts`: the strict `Event` type.
@@ -48,7 +48,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T2 · Status, availability, time (15 min)
 
-**Status:** Not started
+**Status:** In review
 
 - `status.ts`: `deriveStatus(event, now)` with a 2-hour live window; `cancelled` comes from the API.
 - `availability.ts`: `availabilityLabel` returns `{ label, fill, tone }` exactly as in the ARCHITECTURE.md availability table.
@@ -58,6 +58,8 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
   - The detail date ("Sunday 13 December 2026" and "18:30 Madrid time · in 2 days").
   - A UTC fallback.
 
+**Decision:** 80% or more booked wins over the count, so every real one-left event (5 of 6) reads "1 left · Almost full". "1 spot left" is tested with a synthetic 3-of-4 record. Relative time uses calendar days in the event's timezone: days up to 6, weeks up to 34 days, months up to 364 days, then years.
+
 **Acceptance (tests):**
 - Status boundaries: `now` is exactly at start, at start + 2h, and 1 ms before. A "past" record dated in the future comes out `upcoming`; a stale "upcoming" comes out `past`; a cancelled event in the future stays `cancelled`.
 - Availability, one test per row of the table:
@@ -66,7 +68,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
   - "2 of 6 booked" (past)
   - "Full" (including evt_1128, which is overbooked)
   - "8 left · Almost full" (32 of 40)
-  - "1 spot left"
+  - "1 spot left" (synthetic 3 of 4; no real record is under 80% with one spot left)
   - "41 spots left"
   - no label for cancelled events
 - Times near midnight: evt_813 is Saturday 21:30 in São Paulo (the date block shows SAT), and evt_1170 is 01:00 on New Year's Day in Paris.
@@ -197,3 +199,7 @@ Scaffolded the Expo tabs app into a single cream Events screen, hid the tab bar,
 ### 2026-12-11 · T1
 
 Shipped the validation layer: a lenient Zod `RawEvent`, the strict `Event` type, pure `normaliseEvents`, and dev-only `reportDataIssue`. The full payload is 1,200 in and 1,192 out. Issue counts: `zone_missing` 4, `date_missing` 3, `id_collision` 1, `zone_name_recovered` 2, `city_recovered` 2, `type_normalised` 6, `status_missing` 7, `overbooked_clamped` 4, `booked_unknown` 3, `capacity_unset` 3. `schema_invalid` and `zone_unrecoverable` are 0 on the real payload. V10 is not repaired here: `normalise` keeps only `cancelled`, and `deriveStatus` in T2 reads the date. Accepted the Expo ESLint default so `yarn expo lint` can run.
+
+### 2026-12-11 · T2
+
+Shipped `deriveStatus`, `availabilityLabel`, and the timezone formatters. `now` is epoch milliseconds. The live window is 2 hours, and cancelled still wins. Availability follows the table order, with 80% inclusive, so evt_712 (5 of 6) is "1 left · Almost full" and "1 spot left" is a synthetic 3 of 4. Relative time is calendar days in the event's zone: days, then weeks, then months, then years. evt_813 is Saturday 27 March 2027, 21:30 São Paulo time, which is "in 3 months" from the reference instant (106 days; the week count is 15, but weeks stop at 34 days). The placeholder screen now renders those two lines through `time.ts`. No timezone library.
