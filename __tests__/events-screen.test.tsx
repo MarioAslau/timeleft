@@ -8,7 +8,12 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { FlatList } from 'react-native';
 
 import EventsScreen from '../app/(tabs)/index';
+import { applyFilters, DEFAULT_FILTERS, sortEvents } from '../src/domain/filters';
 import { normaliseEvents } from '../src/domain/normalise';
+import { buildIndex } from '../src/domain/search';
+import { statusCounts } from '../src/domain/stats';
+import { deriveStatus } from '../src/domain/status';
+import type { Event } from '../src/domain/types';
 import { colors } from '../src/theme/tokens';
 
 jest.mock('expo-router', () => {
@@ -37,6 +42,27 @@ function readFixture(name: string): unknown {
 }
 
 const payload = readFixture('mobile-events.json');
+const NOW_MS = Date.parse((readFixture('bad-records.json') as { referenceNow: string }).referenceNow);
+const events = normaliseEvents(payload).events;
+const searchIndex = buildIndex(events);
+const filterContext = { nowMs: NOW_MS, index: searchIndex };
+
+function cardIds(): string[] {
+  return screen.getAllByTestId(/^event-card-/).map((card) => String(card.props.testID));
+}
+
+function listData(): Event[] {
+  return screen.getByTestId('events-list').props.data as Event[];
+}
+
+function insideList(node: { parent?: { props?: { testID?: string }; parent?: unknown } | null } | null): boolean {
+  let current: { props?: { testID?: string }; parent?: unknown } | null | undefined = node;
+  while (current) {
+    if (current.props?.testID === 'events-list') return true;
+    current = current.parent as typeof current;
+  }
+  return false;
+}
 
 function jsonResponse(body: unknown) {
   return { ok: true, json: async () => body };
@@ -96,16 +122,14 @@ describe('Events screen', () => {
     expect(screen.getByTestId('search-field').props.editable).toBe(false);
 
     finish(payload);
-    await waitFor(() => expect(screen.getAllByRole('button').length).toBeGreaterThan(1));
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
 
     expect(screen.queryByText('2 of 6 booked')).toBeNull();
-    expect(screen.queryByText('Cancelled')).toBeNull();
-    const ids = screen
-      .getAllByRole('button')
-      .map((card) => String(card.props.testID ?? '').replace('event-card-', ''))
-      .filter((id) => id.startsWith('evt_'));
-    const byId = new Map(normaliseEvents(payload).events.map((event) => [event.id, event.startsAtMs]));
-    expect(byId.get(ids[0] ?? '')).toBeLessThanOrEqual(byId.get(ids[1] ?? '') ?? 0);
+    const data = listData();
+    const now = Date.now();
+    expect(data.every((event) => !event.cancelled)).toBe(true);
+    expect(data.every((event) => deriveStatus(event, now) !== 'past')).toBe(true);
+    expect(data[0]?.startsAtMs).toBeLessThanOrEqual(data[1]?.startsAtMs ?? 0);
   });
 
   it('recovers from an error when Try again succeeds', async () => {
@@ -114,8 +138,8 @@ describe('Events screen', () => {
     expect(await screen.findByText("Couldn't load events", {}, { timeout: 4000 })).toBeTruthy();
 
     fetchMock.mockResolvedValue(jsonResponse(payload));
-    fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
-    await waitFor(() => expect(screen.getAllByRole('button').length).toBeGreaterThan(1));
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
   });
 
   it('shows the empty feed when the payload has no events', async () => {
@@ -128,12 +152,116 @@ describe('Events screen', () => {
   it('refetches from pull to refresh', async () => {
     fetchMock.mockResolvedValue(jsonResponse(payload));
     await renderScreen();
-    await waitFor(() => expect(screen.getAllByRole('button').length).toBeGreaterThan(1));
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
     const calls = fetchMock.mock.calls.length;
 
     await act(async () => {
       screen.getByTestId('events-list').props.refreshControl.props.onRefresh();
     });
     await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(calls));
+  });
+
+  it('keeps the search field outside the list while typing', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    const field = screen.getByTestId('search-field');
+    expect(insideList(field)).toBe(false);
+    fireEvent.changeText(field, 'b');
+    await waitFor(() => expect(screen.getByTestId('search-field').props.value).toBe('b'));
+    expect(insideList(screen.getByTestId('search-field'))).toBe(false);
+    expect(screen.getAllByPlaceholderText('Search type, area or city')).toHaveLength(1);
+  });
+
+  it('narrows the count and rows to Brixton', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    fireEvent.changeText(screen.getByTestId('search-field'), 'brixton');
+    const expected = sortEvents(
+      applyFilters(events, { ...DEFAULT_FILTERS, query: 'brixton' }, filterContext),
+      'date',
+      NOW_MS,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId('result-count').props.children).toBe(`${expected.length} events`);
+    });
+    for (const card of screen.getAllByTestId(/^event-card-/)) {
+      expect(String(card.props.accessibilityLabel)).toContain('Brixton');
+    }
+  });
+
+  it('clears the search straight away', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+    expect(screen.queryByLabelText('Clear search')).toBeNull();
+
+    fireEvent.changeText(screen.getByTestId('search-field'), 'brixton');
+    await waitFor(() => expect(screen.getByLabelText('Clear search')).toBeTruthy());
+    const open = applyFilters(events, DEFAULT_FILTERS, filterContext).length;
+    await fireEvent.press(screen.getByLabelText('Clear search'));
+    expect(screen.getByTestId('search-field').props.value).toBe('');
+    await waitFor(() => expect(screen.getByTestId('result-count').props.children).toBe(`${open} events`));
+  });
+
+  it('toggles Past and then lists past events most recent first', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    expect(screen.getByRole('button', { name: /^Past,/, selected: false })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^Past,/ }));
+    expect(screen.getByRole('button', { name: /^Past,/, selected: true })).toBeTruthy();
+
+    const data = listData();
+    const statuses = data.map((event) => deriveStatus(event, NOW_MS));
+    const firstPast = statuses.indexOf('past');
+    expect(firstPast).toBeGreaterThan(0);
+    expect(statuses.slice(0, firstPast).every((status) => status === 'live' || status === 'upcoming')).toBe(true);
+    const past = data.filter((event) => deriveStatus(event, NOW_MS) === 'past');
+    expect(past.length).toBeGreaterThan(1);
+    for (let index = 1; index < past.length; index += 1) {
+      expect(past[index - 1]?.startsAtMs).toBeGreaterThanOrEqual(past[index]?.startsAtMs ?? 0);
+    }
+  });
+
+  it('updates the tile counts when London is chosen', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    await fireEvent.press(screen.getByRole('button', { name: 'London' }));
+    const counts = statusCounts(events, { ...DEFAULT_FILTERS, cityId: 11 }, filterContext);
+    expect(screen.getByRole('button', { name: `Upcoming, ${counts.upcoming} events` })).toBeTruthy();
+    expect(listData().every((event) => event.zone.city.id === 11)).toBe(true);
+  });
+
+  it('resets from no results when Clear filters is pressed', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    fireEvent.changeText(screen.getByTestId('search-field'), 'xyzzy');
+    await waitFor(() => expect(screen.getByText('No events match these filters')).toBeTruthy());
+    expect(screen.getByText('Nothing for "xyzzy". Try another spelling, or clear your filters.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Upcoming, 0 events' })).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Clear filters' }));
+    const open = applyFilters(events, DEFAULT_FILTERS, filterContext).length;
+    await waitFor(() => expect(screen.getByTestId('result-count').props.children).toBe(`${open} events`));
+    expect(screen.getByTestId('search-field').props.value).toBe('');
+    expect(screen.getByRole('button', { name: /^Live,/, selected: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Upcoming,/, selected: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'All cities', selected: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Date', selected: true })).toBeTruthy();
   });
 });

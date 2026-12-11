@@ -1,23 +1,33 @@
 import { FlashList } from '@shopify/flash-list';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
-import { RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useEvents } from '@/src/api/useEvents';
 import { EventCard } from '@/src/components/EventCard';
 import { EventsSkeleton } from '@/src/components/EventsSkeleton';
 import { StateView } from '@/src/components/StateView';
-import { applyFilters, DEFAULT_FILTERS, sortEvents } from '@/src/domain/filters';
+import { applyFilters, sortEvents, type SortKey } from '@/src/domain/filters';
 import { buildIndex } from '@/src/domain/search';
-import type { Event } from '@/src/domain/types';
-import { colors, radius, spacing, type } from '@/src/theme/tokens';
+import { cityOptions, statusCounts, typeOptions } from '@/src/domain/stats';
+import type { Event, EventStatus } from '@/src/domain/types';
+import { noResultsBody } from '@/src/features/events/copy';
+import { FixedHeader } from '@/src/features/events/FixedHeader';
+import { ListHeader } from '@/src/features/events/ListHeader';
+import { useEventFilters } from '@/src/features/events/useEventFilters';
+import { useDebouncedValue } from '@/src/lib/useDebouncedValue';
+import { colors, spacing } from '@/src/theme/tokens';
 
 const EMPTY_EVENTS: Event[] = [];
+const SEARCH_DELAY_MS = 200;
 
 export default function EventsScreen() {
   const query = useEvents();
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [state, dispatch] = useEventFilters();
+  const [text, setText] = useState('');
+  const debounced = useDebouncedValue(text, SEARCH_DELAY_MS);
 
   useFocusEffect(
     useCallback(() => {
@@ -25,17 +35,65 @@ export default function EventsScreen() {
     }, []),
   );
 
+  useEffect(() => {
+    dispatch({ type: 'setQuery', query: debounced });
+  }, [debounced, dispatch]);
+
   const events = query.data ?? EMPTY_EVENTS;
   const index = useMemo(() => buildIndex(events), [events]);
+  const context = useMemo(() => ({ nowMs, index }), [nowMs, index]);
   const rows = useMemo(
-    () => sortEvents(applyFilters(events, DEFAULT_FILTERS, { nowMs, index }), 'date', nowMs),
-    [events, index, nowMs],
+    () => sortEvents(applyFilters(events, state, context), state.sort, nowMs),
+    [events, state, context, nowMs],
   );
+  const counts = useMemo(() => statusCounts(events, state, context), [events, state, context]);
+  const types = useMemo(() => typeOptions(events), [events]);
+  const cities = useMemo(() => cityOptions(events), [events]);
+  const cityName = cities.find((city) => city.id === state.cityId)?.name ?? null;
 
   const refresh = useCallback(() => {
     setNowMs(Date.now());
     return query.refetch();
   }, [query]);
+
+  const changeQuery = useCallback((value: string) => setText(value), []);
+  const clearQuery = useCallback(() => {
+    setText('');
+    dispatch({ type: 'setQuery', query: '' });
+  }, [dispatch]);
+  const selectCity = useCallback((cityId: number | null) => {
+    dispatch({ type: 'setCity', cityId });
+  }, [dispatch]);
+  const toggleStatus = useCallback((status: EventStatus) => {
+    dispatch({ type: 'toggleStatus', status });
+  }, [dispatch]);
+  const toggleType = useCallback((eventType: string) => {
+    dispatch({ type: 'toggleType', eventType });
+  }, [dispatch]);
+  const changeSort = useCallback((sort: SortKey) => {
+    dispatch({ type: 'setSort', sort });
+  }, [dispatch]);
+  const clearFilters = useCallback(() => {
+    setText('');
+    dispatch({ type: 'clear' });
+  }, [dispatch]);
+
+  const header = useMemo(
+    () => (
+      <ListHeader
+        counts={counts}
+        statuses={state.statuses}
+        onToggleStatus={toggleStatus}
+        types={types}
+        eventType={state.type}
+        onToggleType={toggleType}
+        resultCount={rows.length}
+        sort={state.sort}
+        onSort={changeSort}
+      />
+    ),
+    [counts, state.statuses, state.type, state.sort, toggleStatus, types, toggleType, rows.length, changeSort],
+  );
 
   let body;
   if (query.isPending) {
@@ -53,7 +111,7 @@ export default function EventsScreen() {
         }}
       />
     );
-  } else if (rows.length === 0) {
+  } else if (events.length === 0) {
     body = (
       <StateView
         title="No events yet"
@@ -73,6 +131,18 @@ export default function EventsScreen() {
         data={rows}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <EventCard event={item} nowMs={nowMs} />}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={header}
+        ListEmptyComponent={
+          <StateView
+            title="No events match these filters"
+            body={noResultsBody(state.query, cityName)}
+            action="Clear filters"
+            tone="secondary"
+            symbol="magnifyingglass"
+            onPress={clearFilters}
+          />
+        }
         contentContainerStyle={styles.list}
         ItemSeparatorComponent={Separator}
         refreshControl={
@@ -91,17 +161,15 @@ export default function EventsScreen() {
 
   return (
     <SafeAreaView testID="events-screen" style={styles.screen} edges={['top']}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Events</Text>
-        <TextInput
-          accessibilityLabel="Search type, area or city"
-          editable={!query.isPending}
-          placeholder="Search type, area or city"
-          placeholderTextColor={colors.inkMuted}
-          style={styles.search}
-          testID="search-field"
-        />
-      </View>
+      <FixedHeader
+        query={text}
+        editable={!query.isPending}
+        onChangeQuery={changeQuery}
+        onClearQuery={clearQuery}
+        cities={query.isPending ? [] : cities}
+        cityId={state.cityId}
+        onSelectCity={selectCity}
+      />
       {body}
     </SafeAreaView>
   );
@@ -115,28 +183,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.bg,
-  },
-  header: {
-    paddingHorizontal: spacing.screenList,
-    paddingTop: spacing.headerBlock,
-    paddingBottom: spacing.headerBlock,
-    gap: spacing.headerBlock,
-  },
-  title: {
-    color: colors.ink,
-    fontSize: type.title.fontSize,
-    lineHeight: type.title.lineHeight,
-    fontWeight: type.title.fontWeight,
-  },
-  search: {
-    minHeight: 44,
-    borderRadius: radius.input,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    color: colors.ink,
-    fontSize: type.body.fontSize,
-    paddingHorizontal: spacing.screenList,
   },
   list: {
     paddingHorizontal: spacing.screenList,
