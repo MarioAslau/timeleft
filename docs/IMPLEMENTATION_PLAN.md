@@ -120,7 +120,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T5 · Filters UI: tiles, chips, sort, no results (15 min)
 
-**Status:** In review
+**Status:** Done (merged in PR #6)
 
 - **Fixed header:** city chips (single-select, "All cities" first, by ID) below the search field. A clear (×) button appears in the search field when it has text. Search is debounced at about 200 ms.
 - **List header (memoised):**
@@ -141,7 +141,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T6 · Detail, share, deep link (15 min)
 
-**Status:** Not started
+**Status:** In review
 
 - `app/event/[id].tsx` matching the Detail artboard:
   - Top bar: "‹ Events" and a share icon.
@@ -151,6 +151,8 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - **Past events:** the "This event has ended" banner, a Past badge, the headline "19 of 60 booked" and the subline "Bookings closed".
 - **"Event not found"** uses `StateView` with a "Browse events" button.
 - `share.ts`: readable text plus `Linking.createURL('/event/<id>')`. Both share buttons call it.
+
+**Decision:** A cancelled event has no availability section, matching the card. Every past event uses "Bookings closed" as the subline, including unknown and TBC. The share URL is one line of the message, not a separate `url` field. Back uses the existing `unstable_settings.anchor`.
 
 **Acceptance:**
 - Tapping a card opens the detail screen; back returns to the list with filters and scroll position intact.
@@ -221,3 +223,7 @@ Replaced the placeholder with the Events list. `fetchEvents` loads the public fi
 ### 2026-12-11 · T5
 
 Wired the filter reducer into the Events screen. Search waits about 200 ms, and the × clears it at once. City chips sit in the fixed header, "All cities" first. The scrolling header has the status tiles, type chips ordered by how many events use them, the result count, and the Date or Spots left sort. A filter that matches nothing keeps the tiles on screen and shows "No events match these filters".
+
+### 2026-12-11 · T6
+
+Added the event detail route. A card opens it, and the list stays mounted so filters and scroll survive the trip back. A cold link uses the same screen. Past events show the ended banner and "Bookings closed", never "went". Cancelled events have no availability section. Both share buttons send one message: the event sentence, then the `exp://` link on its own line.

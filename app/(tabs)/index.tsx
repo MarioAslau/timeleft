@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -130,7 +130,9 @@ export default function EventsScreen() {
         testID="events-list"
         data={rows}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <EventCard event={item} nowMs={nowMs} />}
+        renderItem={({ item }) => (
+          <EventCard event={item} nowMs={nowMs} onPress={() => router.push(`/event/${item.id}`)} />
+        )}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}
         ListEmptyComponent={

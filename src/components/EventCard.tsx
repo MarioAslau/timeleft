@@ -22,6 +22,7 @@ const TYPE_SYMBOLS: Record<string, SFSymbol> = {
 type Props = {
   event: Event;
   nowMs: number;
+  onPress?: () => void;
 };
 
 function titleCase(value: string): string {
@@ -46,7 +47,7 @@ export function eventCardLabel(event: Event, nowMs: number): string {
   return `${head}, ${accessibilityDetail(event, availability)}`;
 }
 
-function EventCardComponent({ event, nowMs }: Props) {
+function EventCardComponent({ event, nowMs, onPress }: Props) {
   const status = deriveStatus(event, nowMs);
   const availability = availabilityLabel(event, status);
   const block = formatDateBlock(event);
@@ -54,7 +55,7 @@ function EventCardComponent({ event, nowMs }: Props) {
   const symbol = TYPE_SYMBOLS[event.type] ?? TYPE_SYMBOLS.other;
 
   return (
-    <Pressable accessible={false} onPress={() => undefined} style={styles.card}>
+    <Pressable accessible={false} onPress={onPress} style={styles.card}>
       <View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
