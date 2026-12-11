@@ -93,7 +93,7 @@ The committed payload is 1,200 records in and 1,192 events out. Seven records ar
 
 Domain functions are pure and take `now` as epoch milliseconds, so status, availability, time, search, filters, and stats are unit-tested against the awkward records in the real feed. A contract test runs `normaliseEvents` over `fixtures/mobile-events.json` and asserts 1,200 in, 1,192 out, and the issue counts above. Screen tests (React Native Testing Library) cover the list's loading, error, empty, and populated states, the filters, and the detail copy: an upcoming event, a past event, and the two missing ids.
 
-The latest run is 15 suites and 110 tests.
+The latest run is 15 suites and 118 tests.
 
 Two things are checked by hand, with the commands above: a cold-start URL, and the native share sheet. An end-to-end suite is a next step.
 
@@ -116,9 +116,6 @@ These are open product questions. The longer version is [Open questions for prod
 
 If there is time:
 
-- **"Your time" line.** On the detail screen, show "17:30 your time (London)" when the phone's timezone differs from the event's.
-- **Inter.** Load Inter and hold the splash screen until the font is ready. P0 uses the system font.
-- **Group the list by day.** Sticky headers such as "Today", "Tomorrow", and "Sat 13 Dec", in the event's local day.
 - **Polish.** Dark mode (or pin light mode), large type that must not clip a card, and list performance with release-like settings.
 
 After that:
@@ -138,7 +135,7 @@ After that:
 - An Expo Go link only works for a device on the same network as the dev server.
 - There is no booking.
 - The live window is assumed to be 2 hours for every event type.
-- The UI uses the system font.
+- If Inter fails to load, the UI uses the system font.
 - An event does not move from live to past on its own while the list is open.
 - Android draws the event type's initial in the icon tile. SF Symbols are iOS-only.
 

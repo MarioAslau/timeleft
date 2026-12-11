@@ -19,6 +19,7 @@ export const CITY_TIMEZONES: Record<number, string> = {
 };
 
 const WEEKDAY_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const;
+const WEEKDAY_TITLE = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 const WEEKDAY_LONG = [
   'Sunday',
   'Monday',
@@ -28,6 +29,7 @@ const WEEKDAY_LONG = [
   'Friday',
   'Saturday',
 ] as const;
+const MONTH_TITLE = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 const MONTH_SHORT = [
   'JAN',
   'FEB',
@@ -186,4 +188,48 @@ export function formatDetailTime(event: TimedEvent, nowMs: number): string {
   const time = clock(zonedParts(event.startsAtMs, timeZone));
   const place = utc ? 'UTC' : `${event.zone.city.name} time`;
   return `${time} ${place} · ${relativeDay(event, nowMs)}`;
+}
+
+export function currentTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+function placeName(timeZone: string): string {
+  const city = timeZone.split('/').pop() ?? timeZone;
+  return city.replaceAll('_', ' ');
+}
+
+export function formatYourTime(event: TimedEvent, deviceTimeZone: string): string | null {
+  const { timeZone } = zoneOf(event);
+  if (deviceTimeZone === timeZone) return null;
+  const time = clock(zonedParts(event.startsAtMs, deviceTimeZone));
+  return `${time} your time (${placeName(deviceTimeZone)})`;
+}
+
+export function dayHeading(event: TimedEvent, nowMs: number): string {
+  const { timeZone } = zoneOf(event);
+  const start = zonedParts(event.startsAtMs, timeZone);
+  const diff = calendarDay(start) - calendarDay(zonedParts(nowMs, timeZone));
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  if (diff === -1) return 'Yesterday';
+  const weekday = WEEKDAY_TITLE[start.weekday] ?? 'Sun';
+  const month = MONTH_TITLE[start.month - 1] ?? 'Jan';
+  return `${weekday} ${start.day} ${month}`;
+}
+
+export type DayRow<T> = { kind: 'header'; key: string; title: string } | { kind: 'event'; event: T };
+
+export function withDayHeaders<T extends TimedEvent>(events: readonly T[], nowMs: number): DayRow<T>[] {
+  const rows: DayRow<T>[] = [];
+  let previous: string | null = null;
+  for (const event of events) {
+    const title = dayHeading(event, nowMs);
+    if (title !== previous) {
+      rows.push({ kind: 'header', key: `day-${rows.length}`, title });
+      previous = title;
+    }
+    rows.push({ kind: 'event', event });
+  }
+  return rows;
 }

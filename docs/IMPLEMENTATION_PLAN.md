@@ -163,7 +163,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T7 · README and submission (10 min)
 
-**Status:** In review
+**Status:** Done (merged in PR #8)
 
 **Decision:** The AI conversation history is sent with the submission email, not committed. Screenshots live in docs/screenshots/.
 
@@ -182,9 +182,12 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 ---
 
 ## P1 (if time allows)
-- **T8 · "Your time" line:** on the detail screen, show "17:30 your time (London)" when the device's timezone differs from the event's. Tested with a fixed device timezone. **Status:** Not started
-- **T9 · Inter font:** `@expo-google-fonts/inter` with `useFonts`, and the splash screen held until it loads. **Status:** Not started
-- **T10 · Group the list by day:** sticky section headers ("Today", "Tomorrow", "Sat 13 Dec") in the event's local day. **Status:** Not started
+- **T8 · "Your time" line:** on the detail screen, show "17:30 your time (London)" when the device's timezone differs from the event's. Tested with a fixed device timezone. **Status:** In review
+  **Decision:** The line is hidden when the device IANA zone equals the event zone. The place is the device zone's city (`Europe/London` becomes `London`).
+- **T9 · Inter font:** `@expo-google-fonts/inter` with `useFonts`, and the splash screen held until it loads. **Status:** In review
+  **Decision:** Inter is one family at 400, 600, and 700, so the existing weights still pick the face. If the font fails to load, the splash hides and the system font is used.
+- **T10 · Group the list by day:** sticky section headers ("Today", "Tomorrow", "Sat 13 Dec") in the event's local day. **Status:** In review
+  **Decision:** Headers are on the Date sort only, including `Yesterday`. Spots left stays a flat list.
 - **T11 · Polish pass:** check dark mode (or pin light mode explicitly), check large font sizes don't clip cards, and check list performance with release-like settings. **Status:** Not started
 
 ## P2 (next steps for the README)
@@ -233,3 +236,7 @@ Added the event detail route. A card opens it, and the list stays mounted so fil
 ### 2026-12-11 · T7
 
 Wrote the README a reviewer can follow on its own: how to run, how to test, and the deep-link commands, plus the validation table, the open questions, and what comes next. Screenshots of the list, an upcoming detail, and a search with no matches are in docs/screenshots/. The AI conversation history goes out with the submission email.
+
+### 2026-12-11 · T8–T10
+
+The detail screen adds "17:30 your time (London)" when the phone's timezone differs from the event's. Inter loads before the splash hides, and a failed load falls back to the system font. The date-sorted list groups cards under sticky local-day headers: Today, Tomorrow, Yesterday, or "Sun 13 Dec". Spots left stays a flat list.

@@ -124,17 +124,20 @@ const styles = StyleSheet.create({
   },
   weekday: {
     color: colors.inkMuted,
+    fontFamily: type.sectionLabel.fontFamily,
     fontSize: type.sectionLabel.fontSize,
     fontWeight: type.sectionLabel.fontWeight,
     letterSpacing: type.sectionLabel.letterSpacing,
   },
   day: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
   month: {
     color: colors.inkMuted,
+    fontFamily: type.label.fontFamily,
     fontSize: type.label.fontSize,
   },
   body: {
@@ -159,21 +162,25 @@ const styles = StyleSheet.create({
   },
   fallback: {
     color: colors.ink,
+    fontFamily: type.label.fontFamily,
     fontSize: type.label.fontSize,
     fontWeight: '600',
   },
   title: {
     flex: 1,
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
   meta: {
     color: colors.inkMuted,
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
   },
   availability: {
     color: colors.inkSubtle,
+    fontFamily: type.caption.fontFamily,
     fontSize: type.caption.fontSize,
   },
   almostFull: {

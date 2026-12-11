@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
   },
   label: {
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
     fontWeight: '600',
   },

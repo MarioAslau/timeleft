@@ -4,11 +4,14 @@ import { join } from 'path';
 
 import { normaliseEvents } from '../normalise';
 import {
+  dayHeading,
   formatCardTime,
   formatDateBlock,
   formatDetailDate,
   formatDetailTime,
+  formatYourTime,
   relativeDay,
+  withDayHeaders,
 } from '../time';
 import type { Event } from '../types';
 
@@ -63,6 +66,9 @@ describe('detail time', () => {
     expect(formatDetailDate(event)).toBe('Sunday 13 December 2026');
     expect(formatDetailTime(event, NOW_MS)).toBe('18:30 Madrid time · in 2 days');
     expect(formatCardTime(event, NOW_MS)).toBe('18:30');
+    expect(formatYourTime(event, 'Europe/London')).toBe('17:30 your time (London)');
+    expect(formatYourTime(event, 'America/New_York')).toBe('12:30 your time (New York)');
+    expect(formatYourTime(event, 'Europe/Madrid')).toBeNull();
   });
 
   it('labels an unmapped city in UTC', () => {
@@ -104,5 +110,30 @@ describe('relativeDay', () => {
     const event = parisAt('2026-12-10T22:30:00Z');
     const justAfterMidnight = Date.parse('2026-12-10T23:30:00Z');
     expect(relativeDay(event, justAfterMidnight)).toBe('today');
+  });
+});
+
+describe('day headings', () => {
+  const now = Date.parse('2026-12-11T12:00:00Z');
+
+  it.each([
+    ['2026-12-11T18:00:00Z', 'Today'],
+    ['2026-12-12T12:00:00Z', 'Tomorrow'],
+    ['2026-12-10T12:00:00Z', 'Yesterday'],
+    ['2026-12-13T18:30:00Z', 'Sun 13 Dec'],
+  ])('%s is %s', (iso, expected) => {
+    expect(dayHeading(parisAt(iso), now)).toBe(expected);
+  });
+
+  it('shares one header for two events on the same local day', () => {
+    const rows = withDayHeaders(
+      [parisAt('2026-12-13T18:00:00Z'), parisAt('2026-12-13T20:00:00Z')],
+      now,
+    );
+    expect(rows.map((row) => (row.kind === 'header' ? row.title : row.event.id))).toEqual([
+      'Sun 13 Dec',
+      'synthetic',
+      'synthetic',
+    ]);
   });
 });

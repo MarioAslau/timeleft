@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
   },
   count: {
     color: colors.ink,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
     fontWeight: '600',
   },

@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: colors.ink,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
   },
 });

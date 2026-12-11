@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.chip,
   },
   label: {
+    fontFamily: type.label.fontFamily,
     fontSize: type.label.fontSize,
     fontWeight: '600',
   },

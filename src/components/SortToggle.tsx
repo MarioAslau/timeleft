@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
   },
   label: {
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
     fontWeight: '600',
   },

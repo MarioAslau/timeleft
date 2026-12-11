@@ -56,17 +56,20 @@ const styles = StyleSheet.create({
   },
   fallback: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
   title: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
     textAlign: 'center',
   },
   body: {
     color: colors.inkMuted,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
     textAlign: 'center',
   },
@@ -86,6 +89,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   action: {
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
     fontWeight: '600',
   },

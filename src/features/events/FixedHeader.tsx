@@ -83,6 +83,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
+    fontFamily: type.title.fontFamily,
     fontSize: type.title.fontSize,
     lineHeight: type.title.lineHeight,
     fontWeight: type.title.fontWeight,
@@ -94,6 +95,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
     color: colors.ink,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
     paddingHorizontal: spacing.screenList,
   },
@@ -111,6 +113,7 @@ const styles = StyleSheet.create({
   },
   clearLabel: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
