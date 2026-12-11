@@ -206,12 +206,15 @@ Rows are checked from top to bottom, and the first match wins. 80% is inclusive,
 ## Folder structure
 
 ```
+README.md                    how to run, test, and open a deep link
+docs/screenshots/            list, detail, and no-results
 app/                         Expo Router
-  _layout.tsx                QueryClientProvider, Stack, initialRouteName
+  _layout.tsx                QueryClientProvider, Stack, unstable_settings.anchor
+  +html.tsx                  web document shell
+  +not-found.tsx
   (tabs)/_layout.tsx         single "Events" tab (template's 2nd tab removed)
   (tabs)/index.tsx           list screen
   event/[id].tsx             detail screen + deep-link target
-  +not-found.tsx
 src/
   api/
     schema.ts                Zod RawEvent
@@ -228,10 +231,11 @@ src/
     stats.ts                 facet counts by status
     __tests__/
   theme/tokens.ts            ADR-12
-  components/                EventCard, CapacityBar, StatusBadge, Chip, StateView, Skeleton
-  features/events/           ListHeader (StatusTiles, type chips, result row), FixedHeader, useEventFilters
-  features/event-detail/     DetailSections, EndedBanner
+  components/                EventCard, CapacityBar, StatusBadge, Chip, SortToggle, StateView, EventsSkeleton
+  features/events/           FixedHeader, ListHeader, StatusTiles, copy, useEventFilters
+  features/event-detail/     DetailSections, DetailSkeleton, EndedBanner, copy
   lib/                       reportDataIssue, share, useDebouncedValue
+__tests__/                   list and detail screen tests
 fixtures/
   mobile-events.json         snapshot of the real payload (contract test)
   bad-records.json           the anomalous records, verbatim
