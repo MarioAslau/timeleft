@@ -1,0 +1,1387 @@
+{
+  "referenceNow": "2026-12-11T12:00:00Z",
+  "V1": [
+    {
+      "id": "evt_832",
+      "type": "DRINK",
+      "date": "2026-01-21T16:00:00Z",
+      "zone": {
+        "id": 26,
+        "name": "Shoreditch",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 4,
+      "capacity": 8,
+      "status": "past"
+    },
+    {
+      "id": "evt_233",
+      "type": "run ",
+      "date": "2026-12-21T18:00:00Z",
+      "zone": {
+        "id": 28,
+        "name": "Brixton",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 1,
+      "capacity": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_484",
+      "type": "Dinner",
+      "date": "2025-12-05T06:00:00Z",
+      "zone": {
+        "id": 15,
+        "name": "Jardins",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 19,
+      "capacity": 40,
+      "status": "past"
+    },
+    {
+      "id": "evt_489",
+      "type": " drink ",
+      "date": "2026-09-05T18:00:00Z",
+      "zone": {
+        "id": 2,
+        "name": "Rive Gauche",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 52,
+      "capacity": 60,
+      "status": "past"
+    }
+  ],
+  "V2": [
+    {
+      "id": "evt_308",
+      "type": "",
+      "date": "2027-04-12T08:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_503",
+      "type": null,
+      "date": "2026-07-23T17:00:00Z",
+      "zone": {
+        "id": 12,
+        "name": "Lavapiés",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 4,
+      "capacity": 6,
+      "status": "past"
+    }
+  ],
+  "V3": [
+    {
+      "id": "evt_394",
+      "type": "brunch",
+      "date": "2028-08-07T09:00:00Z",
+      "zone": {
+        "id": 11,
+        "name": "Chamberí",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_57",
+      "type": "brunch",
+      "date": "2028-02-23T16:00:00Z",
+      "zone": {
+        "id": 13,
+        "name": "Pinheiros",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 6,
+      "status": "upcoming"
+    }
+  ],
+  "V4": [
+    {
+      "id": "evt_219",
+      "type": "drink",
+      "date": "2026-10-27T16:00:00Z",
+      "zone": {
+        "id": 3,
+        "name": "Rive Droite",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 2,
+      "capacity": 8,
+      "status": "past"
+    },
+    {
+      "id": "evt_219",
+      "type": "dinner",
+      "date": "2027-12-13T20:30:00Z",
+      "zone": {
+        "id": 28,
+        "name": "Brixton",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 23,
+      "capacity": 40,
+      "status": "upcoming"
+    }
+  ],
+  "V5": [
+    {
+      "id": "evt_60",
+      "type": "run",
+      "date": "2025-07-30T08:30:00Z",
+      "zone": {
+        "id": 17,
+        "name": "",
+        "city": {
+          "id": 7,
+          "name": "New York",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": 26,
+      "capacity": 60,
+      "status": "past"
+    },
+    {
+      "id": "evt_280",
+      "type": "drink",
+      "date": "2027-06-20T21:00:00Z",
+      "zone": {
+        "id": 5,
+        "name": "",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 7,
+      "capacity": 8,
+      "status": "upcoming"
+    }
+  ],
+  "V6": [
+    {
+      "id": "evt_530",
+      "type": "drink",
+      "date": "2027-04-13T16:30:00Z",
+      "zone": {
+        "id": 10,
+        "name": "Malasaña",
+        "city": null
+      },
+      "booked": 3,
+      "capacity": 10,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_569",
+      "type": "dinner",
+      "date": "2026-08-27T17:00:00Z",
+      "zone": {
+        "id": 26,
+        "name": "Shoreditch",
+        "city": null
+      },
+      "booked": 1,
+      "capacity": 10,
+      "status": "past"
+    }
+  ],
+  "V7": [
+    {
+      "id": "evt_1147",
+      "type": "dinner",
+      "date": "2025-02-05T20:00:00Z",
+      "zone": null,
+      "booked": 5,
+      "capacity": 10,
+      "status": "past"
+    },
+    {
+      "id": "evt_951",
+      "type": "run",
+      "date": "2028-06-30T08:00:00Z",
+      "zone": null,
+      "booked": 18,
+      "capacity": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_995",
+      "type": "drink",
+      "date": "2027-03-10T21:00:00Z",
+      "zone": null,
+      "booked": 5,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_636",
+      "type": "dinner",
+      "date": "2025-09-26T18:30:00Z",
+      "zone": null,
+      "booked": 4,
+      "capacity": 6,
+      "status": "past"
+    }
+  ],
+  "V8": [
+    {
+      "id": "evt_894",
+      "type": "run",
+      "date": null,
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 60,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_76",
+      "type": "dinner",
+      "date": null,
+      "zone": {
+        "id": 12,
+        "name": "Lavapiés",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 12,
+      "capacity": 12,
+      "status": "past"
+    },
+    {
+      "id": "evt_865",
+      "type": "drink",
+      "date": null,
+      "zone": {
+        "id": 21,
+        "name": "Venice",
+        "city": {
+          "id": 8,
+          "name": "Los Angeles",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 6,
+      "status": "past"
+    }
+  ],
+  "V9": [
+    {
+      "id": "evt_132",
+      "type": "dinner",
+      "date": "2026-05-07T18:30:00Z",
+      "zone": {
+        "id": 15,
+        "name": "Jardins",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 1,
+      "capacity": 6,
+      "status": null
+    },
+    {
+      "id": "evt_653",
+      "type": "drink",
+      "date": "2026-07-11T21:30:00Z",
+      "zone": {
+        "id": 7,
+        "name": "Croix-Rousse",
+        "city": {
+          "id": 2,
+          "name": "Lyon",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 30,
+      "capacity": 60
+    },
+    {
+      "id": "evt_845",
+      "type": "drink",
+      "date": "2028-04-12T16:00:00Z",
+      "zone": {
+        "id": 1,
+        "name": "11th",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 15,
+      "capacity": 60,
+      "status": null
+    },
+    {
+      "id": "evt_615",
+      "type": "dinner",
+      "date": "2025-02-22T20:00:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 6,
+      "capacity": 10
+    },
+    {
+      "id": "evt_417",
+      "type": "run",
+      "date": "2025-11-12T09:00:00Z",
+      "zone": {
+        "id": 19,
+        "name": "Harlem",
+        "city": {
+          "id": 7,
+          "name": "New York",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": 1,
+      "capacity": 10,
+      "status": null
+    },
+    {
+      "id": "evt_892",
+      "type": "run",
+      "date": "2028-09-04T06:00:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 8
+    },
+    {
+      "id": "evt_841",
+      "type": "dinner",
+      "date": "2027-12-04T18:00:00Z",
+      "zone": {
+        "id": 10,
+        "name": "Malasaña",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 10,
+      "capacity": 12
+    }
+  ],
+  "V10": [
+    {
+      "id": "evt_123",
+      "type": "run",
+      "date": "2027-12-30T07:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 6,
+      "status": "past"
+    },
+    {
+      "id": "evt_1070",
+      "type": "dinner",
+      "date": "2025-08-29T17:30:00Z",
+      "zone": {
+        "id": 13,
+        "name": "Pinheiros",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 8,
+      "capacity": 10,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_604",
+      "type": "drink",
+      "date": "2026-12-07T18:00:00Z",
+      "zone": {
+        "id": 13,
+        "name": "Pinheiros",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_661",
+      "type": "drink",
+      "date": "2026-12-10T21:00:00Z",
+      "zone": {
+        "id": 20,
+        "name": "Silver Lake",
+        "city": {
+          "id": 8,
+          "name": "Los Angeles",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": 52,
+      "capacity": 60,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_669",
+      "type": "drink",
+      "date": "2026-11-30T19:00:00Z",
+      "zone": {
+        "id": 15,
+        "name": "Jardins",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 14,
+      "capacity": 60,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_522",
+      "type": "run",
+      "date": "2026-12-11T06:00:00Z",
+      "zone": {
+        "id": 1,
+        "name": "11th",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 6,
+      "capacity": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_784",
+      "type": "dinner",
+      "date": "2026-11-27T20:30:00Z",
+      "zone": {
+        "id": 13,
+        "name": "Pinheiros",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 9,
+      "capacity": 12,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_181",
+      "type": "drink",
+      "date": "2026-11-25T16:00:00Z",
+      "zone": {
+        "id": 33,
+        "name": "Chiado",
+        "city": {
+          "id": 14,
+          "name": "Lisboa",
+          "country": {
+            "id": 10,
+            "name": "Portugal"
+          }
+        }
+      },
+      "booked": 1,
+      "capacity": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_549",
+      "type": "dinner",
+      "date": "2026-06-30T17:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 12,
+      "capacity": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_719",
+      "type": "run",
+      "date": "2026-12-06T07:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 32,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_411",
+      "type": "run",
+      "date": "2026-11-11T09:30:00Z",
+      "zone": {
+        "id": 6,
+        "name": "Presqu'île",
+        "city": {
+          "id": 2,
+          "name": "Lyon",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 1,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_251",
+      "type": "dinner",
+      "date": "2026-12-01T20:00:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 2,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_1145",
+      "type": "drink",
+      "date": "2026-11-28T18:00:00Z",
+      "zone": {
+        "id": 24,
+        "name": "Kreis 4",
+        "city": {
+          "id": 10,
+          "name": "Zürich",
+          "country": {
+            "id": 6,
+            "name": "Switzerland"
+          }
+        }
+      },
+      "booked": 2,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_747",
+      "type": "run",
+      "date": "2025-11-27T09:00:00Z",
+      "zone": {
+        "id": 11,
+        "name": "Chamberí",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_487",
+      "type": "run",
+      "date": "2026-12-05T06:00:00Z",
+      "zone": {
+        "id": 1,
+        "name": "11th",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 8,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_300",
+      "type": "run",
+      "date": "2026-12-07T07:30:00Z",
+      "zone": {
+        "id": 10,
+        "name": "Malasaña",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 37,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_591",
+      "type": "run",
+      "date": "2026-12-06T09:00:00Z",
+      "zone": {
+        "id": 25,
+        "name": "Altstadt",
+        "city": {
+          "id": 10,
+          "name": "Zürich",
+          "country": {
+            "id": 6,
+            "name": "Switzerland"
+          }
+        }
+      },
+      "booked": 10,
+      "capacity": 12,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_171",
+      "type": "drink",
+      "date": "2026-12-09T19:30:00Z",
+      "zone": {
+        "id": 3,
+        "name": "Rive Droite",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 11,
+      "capacity": 12,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_309",
+      "type": "drink",
+      "date": "2027-05-02T21:00:00Z",
+      "zone": {
+        "id": 1,
+        "name": "11th",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 8,
+      "status": "past"
+    },
+    {
+      "id": "evt_963",
+      "type": "dinner",
+      "date": "2026-11-26T20:30:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_493",
+      "type": "dinner",
+      "date": "2028-04-22T20:00:00Z",
+      "zone": {
+        "id": 2,
+        "name": "Rive Gauche",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 12,
+      "status": "past"
+    },
+    {
+      "id": "evt_889",
+      "type": "run",
+      "date": "2028-03-16T07:30:00Z",
+      "zone": {
+        "id": 11,
+        "name": "Chamberí",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 16,
+      "capacity": 20,
+      "status": "past"
+    },
+    {
+      "id": "evt_1160",
+      "type": "drink",
+      "date": "2027-05-19T18:30:00Z",
+      "zone": {
+        "id": 27,
+        "name": "Soho",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 6,
+      "capacity": 8,
+      "status": "past"
+    },
+    {
+      "id": "evt_303",
+      "type": "drink",
+      "date": "2026-02-07T19:00:00Z",
+      "zone": {
+        "id": 27,
+        "name": "Soho",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 19,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_1177",
+      "type": "run",
+      "date": "2026-12-05T16:30:00Z",
+      "zone": {
+        "id": 11,
+        "name": "Chamberí",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 6,
+      "capacity": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_445",
+      "type": "dinner",
+      "date": "2026-12-04T17:30:00Z",
+      "zone": {
+        "id": 19,
+        "name": "Harlem",
+        "city": {
+          "id": 7,
+          "name": "New York",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": 10,
+      "capacity": 60,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_826",
+      "type": "dinner",
+      "date": "2026-12-06T19:00:00Z",
+      "zone": {
+        "id": 26,
+        "name": "Shoreditch",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_1092",
+      "type": "run",
+      "date": "2027-04-11T07:00:00Z",
+      "zone": {
+        "id": 2,
+        "name": "Rive Gauche",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 29,
+      "capacity": 40,
+      "status": "past"
+    },
+    {
+      "id": "evt_333",
+      "type": "run",
+      "date": "2026-12-03T16:00:00Z",
+      "zone": {
+        "id": 10,
+        "name": "Malasaña",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 16,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_5",
+      "type": "drink",
+      "date": "2026-11-28T19:00:00Z",
+      "zone": {
+        "id": 3,
+        "name": "Rive Droite",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 5,
+      "capacity": 8,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_273",
+      "type": "dinner",
+      "date": "2026-12-08T18:30:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 40,
+      "capacity": 40,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_948",
+      "type": "drink",
+      "date": "2027-12-11T18:30:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 8,
+      "status": "past"
+    },
+    {
+      "id": "evt_788",
+      "type": "run",
+      "date": "2026-12-02T06:30:00Z",
+      "zone": {
+        "id": 7,
+        "name": "Croix-Rousse",
+        "city": {
+          "id": 2,
+          "name": "Lyon",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 7,
+      "capacity": 8,
+      "status": "upcoming"
+    }
+  ],
+  "V11": [
+    {
+      "id": "evt_559",
+      "type": "run",
+      "date": "2027-01-01T07:30:00Z",
+      "zone": {
+        "id": 18,
+        "name": "Lower East Side",
+        "city": {
+          "id": 7,
+          "name": "New York",
+          "country": {
+            "id": 4,
+            "name": "United States"
+          }
+        }
+      },
+      "booked": null,
+      "capacity": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_327",
+      "type": "drink",
+      "date": "2026-06-28T18:30:00Z",
+      "zone": {
+        "id": 1,
+        "name": "11th",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": null,
+      "capacity": 6,
+      "status": "past"
+    },
+    {
+      "id": "evt_414",
+      "type": "drink",
+      "date": "2027-10-02T18:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": null,
+      "capacity": 20,
+      "status": "upcoming"
+    }
+  ],
+  "V12": [
+    {
+      "id": "evt_87",
+      "type": "dinner",
+      "date": "2028-07-29T19:30:00Z",
+      "zone": {
+        "id": 10,
+        "name": "Malasaña",
+        "city": {
+          "id": 4,
+          "name": "Madrid",
+          "country": {
+            "id": 2,
+            "name": "Spain"
+          }
+        }
+      },
+      "booked": 16,
+      "capacity": 12,
+      "status": "upcoming"
+    },
+    {
+      "id": "evt_361",
+      "type": "dinner",
+      "date": "2025-12-03T19:30:00Z",
+      "zone": {
+        "id": 13,
+        "name": "Pinheiros",
+        "city": {
+          "id": 5,
+          "name": "São Paulo",
+          "country": {
+            "id": 3,
+            "name": "Brazil"
+          }
+        }
+      },
+      "booked": 15,
+      "capacity": 12,
+      "status": "past"
+    },
+    {
+      "id": "evt_996",
+      "type": "run",
+      "date": "2026-09-16T09:30:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 14,
+      "capacity": 10,
+      "status": "past"
+    },
+    {
+      "id": "evt_1128",
+      "type": "dinner",
+      "date": "2028-04-17T17:00:00Z",
+      "zone": {
+        "id": 28,
+        "name": "Brixton",
+        "city": {
+          "id": 11,
+          "name": "London",
+          "country": {
+            "id": 7,
+            "name": "United Kingdom"
+          }
+        }
+      },
+      "booked": 10,
+      "capacity": 8,
+      "status": "upcoming"
+    }
+  ],
+  "V13": [
+    {
+      "id": "evt_41",
+      "type": "drink",
+      "date": "2026-08-08T21:30:00Z",
+      "zone": {
+        "id": 30,
+        "name": "Silom",
+        "city": {
+          "id": 12,
+          "name": "Bangkok",
+          "country": {
+            "id": 8,
+            "name": "Thailand"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 0,
+      "status": "past"
+    },
+    {
+      "id": "evt_172",
+      "type": "drink",
+      "date": "2026-02-12T21:00:00Z",
+      "zone": {
+        "id": 4,
+        "name": "Montmartre",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 0,
+      "status": "past"
+    },
+    {
+      "id": "evt_114",
+      "type": "run",
+      "date": "2028-12-07T08:30:00Z",
+      "zone": {
+        "id": 5,
+        "name": "Le Marais",
+        "city": {
+          "id": 1,
+          "name": "Paris",
+          "country": {
+            "id": 1,
+            "name": "France"
+          }
+        }
+      },
+      "booked": 0,
+      "capacity": 0,
+      "status": "upcoming"
+    }
+  ]
+}

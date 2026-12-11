@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each ticket is one branch and one PR, merged with a **merge commit, not a squash**, so the git history stays visible. Every PR must pass `npm test` and `npx tsc --noEmit`, must run in Expo Go, and must match its screen on the design canvas.
+Each ticket is one branch and one PR, merged with a **merge commit, not a squash**, so the git history stays visible. Every PR must pass `yarn test` and `yarn tsc --noEmit`, must run in Expo Go, and must match its screen on the design canvas.
 
 **Priorities:**
 - **P0:** must ship (about 120 min in total, which is tight).
@@ -14,8 +14,8 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 ## P0
 
 ### T0 · Scaffold and theme (10 min)
-- Run `npx create-expo-app@latest --template tabs`. Remove the second tab, the modal and `EditScreenInfo`. Rename the first tab to "Events". Hide the tab bar (there's only one tab).
-- `npx expo install @tanstack/react-query zod fuse.js @shopify/flash-list`.
+- Run `yarn create expo-app --template tabs`. Remove the second tab, the modal and `EditScreenInfo`. Rename the first tab to "Events". Hide the tab bar (there's only one tab).
+- `yarn expo install @tanstack/react-query zod fuse.js @shopify/flash-list`.
 - Dev dependencies: `jest-expo` and `@testing-library/react-native`.
 - Jest setup that mocks FlashList as FlatList.
 - Confirm the `scheme` in `app.json`.
@@ -25,7 +25,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 **Acceptance:**
 - The app opens in Expo Go with a cream background and a single "Events" screen.
-- `npm test` passes one smoke test, and `npx tsc --noEmit` is clean.
+- `yarn test` passes one smoke test, and `yarn tsc --noEmit` is clean.
 - No raw hex values appear outside `tokens.ts`.
 - The Intl spike result is noted in the PR description.
 
@@ -141,7 +141,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
   - Known limitations: Expo Go links only work on the LAN, there's no booking, the 2-hour live window is assumed, and the system font is used.
 - Export the AI conversation history and add it to the repo.
 
-**Acceptance:** a fresh `git clone`, `npm i` and `npx expo start` works from the README alone.
+**Acceptance:** a fresh `git clone`, `yarn` and `yarn start` works from the README alone.
 
 ---
 

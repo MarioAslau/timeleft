@@ -102,7 +102,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 - **Trade-off:** In Expo Go the link is `exp://<LAN-IP>:8081/--/event/<id>`, so it only works on devices that can reach the dev server. A production build would use universal links / App Links (next steps).
 
 ### ADR-10: Only Expo Go-compatible dependencies
-- **Decision:** Use JS-only packages, or native packages that ship with Expo Go (`@shopify/flash-list`). Install them with `npx expo install`.
+- **Decision:** Use JS-only packages, or native packages that ship with Expo Go (`@shopify/flash-list`). Install them with `yarn expo install`.
 - **Dependencies:** `@tanstack/react-query`, `zod`, `fuse.js`, `@shopify/flash-list`. For testing: `jest-expo` and `@testing-library/react-native`.
 - **Font:** P0 uses the system font. Inter via `@expo-google-fonts/inter` is P1. Both look fine; Inter matches the design exactly.
 
