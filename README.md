@@ -1,8 +1,8 @@
 # Timeleft
 
-A mobile event list for Timeleft. It loads one public feed, checks every record on the device, and shows what is on soonest: city, type, search, and how many spots are left. Tap a card for the time, the place, and a link you can share.
+A mobile event list for Timeleft. It loads one public feed, checks every record on the device, and shows what is on soonest, grouped by the event's local day. Tap a card for the time, the place, and a link you can share. When the phone's timezone differs from the event's, the detail screen also shows that time.
 
-The app runs in Expo Go. The stack is Expo SDK 58, Expo Router, TanStack Query, Zod, Fuse.js, and FlashList.
+The app runs in Expo Go. The stack is Expo SDK 58, Expo Router, TanStack Query, Zod, Fuse.js, and FlashList. The UI uses Inter.
 
 ## How to run
 
@@ -58,15 +58,17 @@ The reasoning is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The ticket ord
 - The app fetches the feed once and does the filtering, sorting, and validation on the device.
 - Validation is lenient: a bad field is repaired or the record is dropped, and the rest of the feed still shows.
 - Status comes from the event date. The API status is kept only when it says cancelled.
-- Times are shown in the event's city, not the phone's timezone.
+- Times are shown in the event's city. On the detail screen, a different phone timezone adds a line such as "17:30 your time (London)".
+- The Date sort groups cards under a sticky day header: Today, Tomorrow, Yesterday, or "Sun 13 Dec". Spots left leaves the list flat.
 - Search narrows the list. It does not reorder it.
 - `app/event/[id].tsx` is both the detail screen and the deep-link target.
+- The UI font is Inter. If it fails to load, the splash still hides and the system font is used.
 
 The blue button in the corner of these shots is Expo Go's developer menu.
 
-![Events list, default filters](docs/screenshots/list.png)
+![Events list grouped by local day](docs/screenshots/list.png)
 
-![Detail for a dinner in Chamberí, Madrid](docs/screenshots/detail.png)
+![Detail for a dinner in Chamberí, with your time in London](docs/screenshots/detail.png)
 
 ![No events match a search for zzz](docs/screenshots/state-no-results.png)
 
@@ -91,7 +93,7 @@ The committed payload is 1,200 records in and 1,192 events out. Seven records ar
 
 ## What was tested and why
 
-Domain functions are pure and take `now` as epoch milliseconds, so status, availability, time, search, filters, and stats are unit-tested against the awkward records in the real feed. A contract test runs `normaliseEvents` over `fixtures/mobile-events.json` and asserts 1,200 in, 1,192 out, and the issue counts above. Screen tests (React Native Testing Library) cover the list's loading, error, empty, and populated states, the filters, and the detail copy: an upcoming event, a past event, and the two missing ids.
+Domain functions are pure and take `now` as epoch milliseconds, so status, availability, time, search, filters, and stats are unit-tested against the awkward records in the real feed. A contract test runs `normaliseEvents` over `fixtures/mobile-events.json` and asserts 1,200 in, 1,192 out, and the issue counts above. Screen tests (React Native Testing Library) cover the list's loading, error, empty, and populated states, the filters, and the detail copy: an upcoming event, a past event, and the two missing ids. The your-time line is tested with a fixed device timezone. Day headers are tested on the date sort, and they are absent after switching to spots left.
 
 The latest run is 15 suites and 118 tests.
 
