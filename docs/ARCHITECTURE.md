@@ -61,8 +61,9 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   - Normalise text by lowercasing, trimming and stripping accents.
   - Split the query into tokens. Every token must match at least one field (Fuse logical `$and` / `$or`).
   - **Type** matches on whole words only, so "run" doesn't match brunch.
-  - **Zone and city** use fuzzy matching (Fuse, threshold of about 0.3), so typos and missing accents still match.
-  - The input is debounced (about 200 ms). The Fuse index is built once per dataset, over the full set, and its results are intersected with the active filters.
+  - **Zone and city** use fuzzy matching (Fuse, threshold 0.3). A hit counts only when its score is at most 0.45, so "montmatre" matches Montmartre and "soho" does not match Shoreditch.
+  - Accents are stripped with NFD and the range U+0300–U+036F, not a Unicode property escape, so it does not depend on Hermes regex support.
+  - The input is debounced (about 200 ms). The Fuse index is built once per dataset over the distinct zones, and its results are intersected with the active filters.
 - **Order:** results keep the **user's selected sort**.
 - **Why:** For broad queries like "paris", relevance scores are nearly identical, so ranking would be noise. It would also silently override the sort control.
 
@@ -76,11 +77,11 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
      - Multi-select; the default is Live + Upcoming.
      - Selected: black fill, white text, and a ✓ in the corner. Unselected: white with a border.
      - Counts are facet counts: every active filter except status.
-  2. **Type chips:** "All types" plus types derived from the data (dinner, drink, run, brunch). `other` gets no chip.
+  2. **Type chips:** "All types" plus types derived from the data (dinner, drink, run, brunch). Single-select, like the city chips: tapping the selected type returns to all types. `other` gets no chip.
   3. **Result row:** "612 events" on the left; a "Date | Spots left" segmented sort on the right.
 - **Rows:** a FlashList of memoised `EventCard`s, each a single pressable that opens `event/[id]`.
 - **Sort by date:** Live, then Upcoming (soonest first), then Past (most recent first), then Cancelled.
-- **Sort by spots left:** most spots left first. "Unknown" and "TBC" come last.
+- **Sort by spots left:** live and upcoming events with a known booking count come first, most spots left first. Then live and upcoming events that are Unknown or TBC. Then past, then cancelled. Ties use the date order.
 - **Pull-to-refresh** refetches the data and refreshes `now`.
 - **Trade-off:** the status filter scrolls out of view on long lists. That's acceptable because the result count and the ✓ tiles show the state at the top.
 
