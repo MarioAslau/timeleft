@@ -23,6 +23,15 @@ Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
 `<type>/T<nn>-<short-kebab-description>`, matching the ticket. Example: `feat/T0-scaffold`. Lowercase. No force push after the first review; add commits instead.
 
+The agent owns branch creation. Plan a ticket on `main`. When executing the plan, the first step is creating the ticket branch:
+
+1. Run `git branch --show-current` and `git branch --list '*T<nn>*'`.
+2. If a branch for this ticket already exists, switch to it and use it. Never create a second branch for the same ticket.
+3. Otherwise, from `main`, run `git pull --ff-only` and then `git switch -c <branch>`.
+4. Stop and ask if the current branch belongs to another ticket or the working tree has unrelated changes.
+
+Never switch branches in the middle of a ticket, and never move uncommitted work to another branch without asking.
+
 ## Body
 
 Fill every section. There is no separate template file. Use Yarn commands, never `npx` or `npm`.
