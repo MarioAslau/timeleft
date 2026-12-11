@@ -16,7 +16,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 - **Revisit when:** the API supports pagination. Then move filtering and search to the server, with cursor pagination and the list driven by `useInfiniteQuery`.
 
 ### ADR-2: TanStack Query for server state
-- **Decision:** `useQuery(['events'])`. The `queryFn` fetches **and normalises** the data, so the cache only ever holds validated `Event[]`.
+- **Decision:** `useQuery(['events'])`. The `queryFn` fetches the public fixture at `https://raw.githubusercontent.com/MarioAslau/timeleft/main/fixtures/mobile-events.json`, runs `normaliseEvents`, forwards every issue to `reportDataIssue`, and returns `Event[]`. The cache only ever holds validated `Event[]`.
 - **Why:** It gives us loading/error states, retry, refetch for pull-to-refresh and a shared cache. The detail screen and the list read the same cache, so opening a detail screen from the list costs no extra request.
 - **Trade-off:** It's an extra dependency for a single endpoint, but it's what a production app would use.
 - **Out of scope:** persisting to disk for offline use, and the `onlineManager` / `focusManager` wiring.

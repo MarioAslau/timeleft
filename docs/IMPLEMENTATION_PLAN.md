@@ -75,7 +75,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T3 · Search, filters, sort, stats (15 min)
 
-**Status:** In review
+**Status:** Done (merged in PR #4)
 
 - `search.ts`: `normaliseText` and `buildIndex`. The query is split into tokens combined with AND. Type matches whole words; zone and city match fuzzily.
 - `filters.ts`: the reducer (`setQuery`, `toggleStatus`, `toggleType`, `setCity`, `setSort`, `clear`). Default state: Live + Upcoming, all cities, all types, sorted by date.
@@ -97,7 +97,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T4 · Data hook, list and EventCard (20 min)
 
-**Status:** Not started
+**Status:** In review
 
 - `useEvents()`: TanStack Query, where the `queryFn` runs fetch + `normaliseEvents`.
 - The **fixed header** from the design: "Events" title and search field. City chips come in T5.
@@ -108,6 +108,8 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - **Loading:** the skeleton exactly as in the Loading artboard.
 - **Error:** the `StateView` with "Couldn't load events" and a "Try again" button that calls `refetch`.
 - **Empty feed:** `StateView` "No events yet" with a "Refresh" button.
+
+**Decision:** The feed is `https://raw.githubusercontent.com/MarioAslau/timeleft/main/fixtures/mobile-events.json`. The card-state records are evt_1197, evt_501, evt_1128, evt_895, evt_588, evt_559, evt_114, evt_113, evt_308 and evt_1170. The search field is visible and does not filter until T5. Cards do not navigate until T6.
 
 **Acceptance:**
 - On launch, the skeleton shows, then the list of Live + Upcoming events, soonest first.
@@ -209,3 +211,7 @@ Shipped `deriveStatus`, `availabilityLabel`, and the timezone formatters. `now` 
 ### 2026-12-11 · T3
 
 Shipped search, filters, sort and status facets as pure functions. The Fuse index covers the 35 distinct zones, not every event. A token matches a whole type word or a zone or city whose score is at most 0.45, and tokens combine with AND. Type selection is single-select. Spots left puts bookable events first, then Unknown and TBC, then past, then cancelled. `statusCounts` ignores the status selection and keeps the city, type and search. The placeholder also shows `normaliseText('Zürich · Malasaña')` as "zurich · malasana" so Hermes `normalize` can be checked. Debounce and the screen reducer stay in T5.
+
+### 2026-12-11 · T4
+
+Replaced the placeholder with the Events list. `fetchEvents` loads the public fixture, normalises it, and reports every data issue before the cache stores `Event[]`. The screen shows a skeleton, then Live and Upcoming cards soonest first, with an error state and an empty state. Search is on screen and does not filter yet. Cards do not open a detail screen yet. Android draws the type's initial in the icon tile because SF Symbols are iOS-only.
