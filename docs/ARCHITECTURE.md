@@ -25,6 +25,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 - **Decision:** Use two types. `RawEvent` is a Zod schema in which every field is nullish. `Event` is the strict domain type. `normaliseEvents(raw[]) → { events, issues }` repairs what it can and drops only records it can't use. Each record is `safeParse`d separately, so one bad record never breaks the list.
 - **Why:** The real payload has nulls, empty strings, casing variants, an ID collision and impossible capacity numbers (see Validation rules).
 - **Issues:** Every repair or drop is reported through `reportDataIssue(kind, id, detail)`. In dev this logs to the console; in production it would go to Sentry or analytics.
+- **Purity:** `normaliseEvents` is pure and returns `{ events, issues }`. It does not log. The caller forwards each issue to `reportDataIssue`.
 
 ### ADR-4: Status comes from the date, not the API
 - **Decision:** `cancelled` is taken from the API. Everything else is derived as `deriveStatus(event, now)`:
@@ -188,7 +189,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 | V7 | `zone: null`: evt_1147, evt_951, evt_995, evt_636 | 4 | **Drop** and report |
 | V8 | `date: null`: evt_894, evt_76, evt_865 | 3 | **Drop** and report |
 | V9 | `status` null (evt_132, evt_845, evt_417) or missing (evt_653, evt_615, evt_892, evt_841) | 7 | Derive from the date (ADR-4) |
-| V10 | `status` contradicts the date: 26 marked upcoming are past, 7 marked past are upcoming | 33 | Derive from the date (ADR-4); keep `cancelled` |
+| V10 | `status` contradicts the date: 26 marked upcoming are past, 7 marked past are upcoming | 33 | Derivation happens in `deriveStatus` (T2). `normalise` keeps only `cancelled` from the API status |
 | V11 | `booked: null`: evt_559, evt_327, evt_414 | 3 | "Availability unknown"; sorted last |
 | V12 | `booked > capacity`: evt_87, evt_361, evt_996, evt_1128 | 4 | Clamp to capacity, show "Full", report |
 | V13 | `capacity: 0`: evt_41, evt_172, evt_114 | 3 | "Capacity TBC"; never divide by it; sorted last |

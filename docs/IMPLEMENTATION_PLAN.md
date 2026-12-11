@@ -14,6 +14,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 ## P0
 
 ### T0 · Scaffold and theme (10 min)
+
+**Status:** Done
+
 - Run `yarn create expo-app --template tabs`. Remove the second tab, the modal and `EditScreenInfo`. Rename the first tab to "Events". Hide the tab bar (there's only one tab).
 - `yarn expo install @tanstack/react-query zod fuse.js @shopify/flash-list`.
 - Dev dependencies: `jest-expo` and `@testing-library/react-native`.
@@ -30,6 +33,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - The Intl spike result is noted in the PR description.
 
 ### T1 · Validation layer (20 min)
+
+**Status:** In review
+
 - `src/api/schema.ts`: Zod `RawEvent`, with every field nullish.
 - `src/domain/types.ts`: the strict `Event` type.
 - `src/domain/normalise.ts`: rules V1–V14 (see ARCHITECTURE.md).
@@ -41,6 +47,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - Any non-array payload is rejected with a typed error.
 
 ### T2 · Status, availability, time (15 min)
+
+**Status:** Not started
+
 - `status.ts`: `deriveStatus(event, now)` with a 2-hour live window; `cancelled` comes from the API.
 - `availability.ts`: `availabilityLabel` returns `{ label, fill, tone }` exactly as in the ARCHITECTURE.md availability table.
 - `time.ts`: the city→timezone map, plus formatters for:
@@ -63,6 +72,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - Times near midnight: evt_813 is Saturday 21:30 in São Paulo (the date block shows SAT), and evt_1170 is 01:00 on New Year's Day in Paris.
 
 ### T3 · Search, filters, sort, stats (15 min)
+
+**Status:** Not started
+
 - `search.ts`: `normaliseText` and `buildIndex`. The query is split into tokens combined with AND. Type matches whole words; zone and city match fuzzily.
 - `filters.ts`: the reducer (`setQuery`, `toggleStatus`, `toggleType`, `setCity`, `setSort`, `clear`). Default state: Live + Upcoming, all cities, all types, sorted by date.
 - `applyFilters` and `sortEvents`.
@@ -80,6 +92,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - `clear` returns to the default state.
 
 ### T4 · Data hook, list and EventCard (20 min)
+
+**Status:** Not started
+
 - `useEvents()`: TanStack Query, where the `queryFn` runs fetch + `normaliseEvents`.
 - The **fixed header** from the design: "Events" title and search field. City chips come in T5.
 - FlashList with a memoised `EventCard` matching the design's card-states board:
@@ -98,6 +113,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - Each card is one accessible element: "Dinner, Sunday 13 December at 18:30, Chamberí, Madrid, 41 of 60 spots left". The bar has `progressbar` semantics.
 
 ### T5 · Filters UI: tiles, chips, sort, no results (15 min)
+
+**Status:** Not started
+
 - **Fixed header:** city chips (single-select, "All cities" first, by ID) below the search field. A clear (×) button appears in the search field when it has text. Search is debounced at about 200 ms.
 - **List header (memoised):**
   - `StatusTiles`: multi-select, default Live + Upcoming. Selected = black fill + ✓; unselected = white with the strong border.
@@ -114,6 +132,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - "Clear filters" resets to the default state.
 
 ### T6 · Detail, share, deep link (15 min)
+
+**Status:** Not started
+
 - `app/event/[id].tsx` matching the Detail artboard:
   - Top bar: "‹ Events" and a share icon.
   - Header: icon tile, title and badge, "Zone, City".
@@ -131,6 +152,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - The share sheet opens with the text and the link.
 
 ### T7 · README and submission (10 min)
+
+**Status:** Not started
+
 - README sections:
   - How to run, how to test, and the deep-link commands.
   - Decisions: a link to ARCHITECTURE.md, plus screenshots of the list, detail and one state.
@@ -146,10 +170,10 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 ---
 
 ## P1 (if time allows)
-- **T8 · "Your time" line:** on the detail screen, show "17:30 your time (London)" when the device's timezone differs from the event's. Tested with a fixed device timezone.
-- **T9 · Inter font:** `@expo-google-fonts/inter` with `useFonts`, and the splash screen held until it loads.
-- **T10 · Group the list by day:** sticky section headers ("Today", "Tomorrow", "Sat 13 Dec") in the event's local day.
-- **T11 · Polish pass:** check dark mode (or pin light mode explicitly), check large font sizes don't clip cards, and check list performance with release-like settings.
+- **T8 · "Your time" line:** on the detail screen, show "17:30 your time (London)" when the device's timezone differs from the event's. Tested with a fixed device timezone. **Status:** Not started
+- **T9 · Inter font:** `@expo-google-fonts/inter` with `useFonts`, and the splash screen held until it loads. **Status:** Not started
+- **T10 · Group the list by day:** sticky section headers ("Today", "Tomorrow", "Sat 13 Dec") in the event's local day. **Status:** Not started
+- **T11 · Polish pass:** check dark mode (or pin light mode explicitly), check large font sizes don't clip cards, and check list performance with release-like settings. **Status:** Not started
 
 ## P2 (next steps for the README)
 - A `useNow()` hook that ticks every 60 seconds, so live → past updates while the screen is open.
@@ -161,3 +185,15 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 - E2E tests (Maestro): browse → filter → detail → share, and a cold-start deep link.
 - Persist the filters, or put them in the URL so a filtered view can be shared.
 - Booking flow (the detail screen has room for a primary "Book" button above Share).
+
+---
+
+## Diary
+
+### 2026-12-11 · T0
+
+Scaffolded the Expo tabs app into a single cream Events screen, hid the tab bar, and added `src/theme/tokens.ts`. The Hermes Intl spike for evt_813 rendered `Sat 27 Mar at 21:30`. Switched the project and the docs from npm to Yarn.
+
+### 2026-12-11 · T1
+
+Shipped the validation layer: a lenient Zod `RawEvent`, the strict `Event` type, pure `normaliseEvents`, and dev-only `reportDataIssue`. The full payload is 1,200 in and 1,192 out. Issue counts: `zone_missing` 4, `date_missing` 3, `id_collision` 1, `zone_name_recovered` 2, `city_recovered` 2, `type_normalised` 6, `status_missing` 7, `overbooked_clamped` 4, `booked_unknown` 3, `capacity_unset` 3. `schema_invalid` and `zone_unrecoverable` are 0 on the real payload. V10 is not repaired here: `normalise` keeps only `cancelled`, and `deriveStatus` in T2 reads the date. Accepted the Expo ESLint default so `yarn expo lint` can run.
