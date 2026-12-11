@@ -141,7 +141,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T6 · Detail, share, deep link (15 min)
 
-**Status:** In review
+**Status:** Done (merged in PR #7)
 
 - `app/event/[id].tsx` matching the Detail artboard:
   - Top bar: "‹ Events" and a share icon.
@@ -163,7 +163,9 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
 
 ### T7 · README and submission (10 min)
 
-**Status:** Not started
+**Status:** In review
+
+**Decision:** The AI conversation history is sent with the submission email, not committed. Screenshots live in docs/screenshots/.
 
 - README sections:
   - How to run, how to test, and the deep-link commands.
@@ -173,7 +175,7 @@ If P0 runs over, cut in this order: skeleton → empty to plain text → fewer s
   - Ambiguities: the open questions.
   - What's next: the P1 and P2 tickets.
   - Known limitations: Expo Go links only work on the LAN, there's no booking, the 2-hour live window is assumed, and the system font is used.
-- Export the AI conversation history and add it to the repo.
+- The AI conversation history is sent with the submission email.
 
 **Acceptance:** a fresh `git clone`, `yarn` and `yarn start` works from the README alone.
 
@@ -227,3 +229,7 @@ Wired the filter reducer into the Events screen. Search waits about 200 ms, and 
 ### 2026-12-11 · T6
 
 Added the event detail route. A card opens it, and the list stays mounted so filters and scroll survive the trip back. A cold link uses the same screen. Past events show the ended banner and "Bookings closed", never "went". Cancelled events have no availability section. Both share buttons send one message: the event sentence, then the `exp://` link on its own line.
+
+### 2026-12-11 · T7
+
+Wrote the README a reviewer can follow on its own: how to run, how to test, and the deep-link commands, plus the validation table, the open questions, and what comes next. Screenshots of the list, an upcoming detail, and a search with no matches are in docs/screenshots/. The AI conversation history goes out with the submission email.
