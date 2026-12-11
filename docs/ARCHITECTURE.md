@@ -79,7 +79,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
      - Counts are facet counts: every active filter except status.
   2. **Type chips:** "All types" plus types derived from the data, ordered by how many events use them (Dinner, Run, Drink, then Brunch; ties are alphabetical). Single-select, like the city chips: tapping the selected type returns to all types. `other` gets no chip.
   3. **Result row:** "612 events" on the left; a "Date | Spots left" segmented sort on the right.
-- **Rows:** a FlashList of memoised `EventCard`s, each a single pressable that opens `event/[id]`.
+- **Rows:** a FlashList of memoised `EventCard`s, each a single pressable that opens `event/[id]`. On the Date sort, a sticky day header sits above each local day: "Today", "Tomorrow", "Yesterday", or "Sun 13 Dec". The header uses the event's own calendar day. Spots left has no day headers, because those rows are not in day order.
 - **Sort by date:** Live, then Upcoming (soonest first), then Past (most recent first), then Cancelled.
 - **Sort by spots left:** live and upcoming events with a known booking count come first, most spots left first. Then live and upcoming events that are Unknown or TBC. Then past, then cancelled. Ties use the date order.
 - **Pull-to-refresh** refetches the data and refreshes `now`.
@@ -96,7 +96,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   - **Top bar:** "‹ Events" back link, and a share icon button (`accessibilityLabel="Share event"`).
   - **Ended banner** for past events: "This event has ended · Details are shown for reference."
   - **Header:** type icon tile, type as the title, status badge, and "Zone, City".
-  - **When:** "Sunday 13 December 2026", then "18:30 Madrid time · in 2 days". Relative time uses calendar days in the event's timezone: today, tomorrow or yesterday, then "in N days" up to 6 days, weeks up to 34 days, months up to 364 days, then years. A live event reads "today". The "17:30 your time (London)" line (shown when the device's timezone differs) is **P1**.
+  - **When:** "Sunday 13 December 2026", then "18:30 Madrid time · in 2 days". Relative time uses calendar days in the event's timezone: today, tomorrow or yesterday, then "in N days" up to 6 days, weeks up to 34 days, months up to 364 days, then years. A live event reads "today". When the device's IANA timezone differs from the event's, a third line reads "17:30 your time (London)". The place is the device zone's city. The same zone, including Paris and Lyon sharing `Europe/Paris`, shows no extra line.
   - **Where:** zone, then "City, Country".
   - **Availability:** a large headline ("41 spots left"), a bar, and "19 of 60 booked". For past events: headline "19 of 60 booked", subline "Bookings closed".
   - **Bottom button:** "Share with a friend". There's no Book button: booking is out of scope.
@@ -106,13 +106,13 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 
 ### ADR-10: Only Expo Go-compatible dependencies
 - **Decision:** Use JS-only packages, or native packages that ship with Expo Go (`@shopify/flash-list`). Install them with `yarn expo install`.
-- **Dependencies:** `@tanstack/react-query`, `zod`, `fuse.js`, `@shopify/flash-list`. For testing: `jest-expo` and `@testing-library/react-native`.
-- **Font:** P0 uses the system font. Inter via `@expo-google-fonts/inter` is P1. Both look fine; Inter matches the design exactly.
+- **Dependencies:** `@tanstack/react-query`, `zod`, `fuse.js`, `@shopify/flash-list`, `@expo-google-fonts/inter`. For testing: `jest-expo` and `@testing-library/react-native`.
+- **Font:** Inter, loaded with `useFonts` as one family at 400, 600, and 700. The splash stays up until the font has loaded or the load has failed. A failure hides the splash and leaves the system font.
 
 ### ADR-11: Testing strategy
 - **Domain unit tests (Jest):** normalisation (one test per rule), status, availability (including every label string), time formatting, search, filters/sort and stats. Fixtures are the real bad records copied from the payload.
 - **Contract test:** run `normaliseEvents` over the committed real payload and assert 1,200 in, 1,192 out, plus the issue counts by kind.
-- **Screen tests (RNTL):** the list's loading, error, empty and populated states, plus typing "brixton", toggling Past, choosing London, and clearing filters. The detail screen's copy is tested the same way: an upcoming event, a past event, and the two missing ids. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
+- **Screen tests (RNTL):** the list's loading, error, empty and populated states, plus typing "brixton", toggling Past, choosing London, and clearing filters. Day headers are asserted on the date sort, and they are absent after switching to spots left. The detail screen's copy is tested the same way: an upcoming event, a past event, the two missing ids, and the your-time line with a fixed device timezone. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
 - **Not tested, and why:** the cold-start URL and the native share sheet are verified by hand with commands in the README. E2E testing (Maestro) is a next step.
 
 ### ADR-12: Design tokens from the Timeleft palette
@@ -153,6 +153,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 | `Chip` | 44 pt pill. `accessibilityRole="button"`, `accessibilityState={{ selected }}`. |
 | `SortToggle` | Two-segment control. Each segment is a button with `selected` state. |
 | `StateView` | Shared layout for error, empty, no results and not found: icon tile, title, body and one button. |
+| `DayHeader` | Sticky local-day label on the date sort. Opaque cream background so cards do not show through. |
 
 **Availability labels** (pure function `availabilityLabel(event, status)`):
 
@@ -225,14 +226,14 @@ src/
     normalise.ts             validation rules V1–V14
     status.ts                deriveStatus
     availability.ts          availabilityLabel (table above)
-    time.ts                  city→timezone map, formatEventTime, relative day
+    time.ts                  city→timezone map, formatEventTime, your time, day headings
     search.ts                normaliseText, buildIndex, search
     filters.ts               reducer, applyFilters, sort
     stats.ts                 facet counts by status
     __tests__/
   theme/tokens.ts            ADR-12
   components/                EventCard, CapacityBar, StatusBadge, Chip, SortToggle, StateView, EventsSkeleton
-  features/events/           FixedHeader, ListHeader, StatusTiles, copy, useEventFilters
+  features/events/           FixedHeader, ListHeader, StatusTiles, DayHeader, copy, useEventFilters
   features/event-detail/     DetailSections, DetailSkeleton, EndedBanner, copy
   lib/                       reportDataIssue, share, useDebouncedValue
 __tests__/                   list and detail screen tests

@@ -77,6 +77,7 @@ const styles = StyleSheet.create({
     top: spacing.one,
     right: spacing.one,
     color: colors.surface,
+    fontFamily: type.label.fontFamily,
     fontSize: type.label.fontSize,
     fontWeight: '700',
   },
@@ -93,10 +94,12 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
+    fontFamily: type.label.fontFamily,
     fontSize: type.label.fontSize,
     fontWeight: '600',
   },
   count: {
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },

@@ -5,7 +5,7 @@ import type { SFSymbol } from 'sf-symbols-typescript';
 import { CapacityBar } from '../../components/CapacityBar';
 import { StatusBadge } from '../../components/StatusBadge';
 import { availabilityLabel } from '../../domain/availability';
-import { formatDetailDate, formatDetailTime } from '../../domain/time';
+import { formatDetailDate, formatDetailTime, formatYourTime } from '../../domain/time';
 import type { Event, EventStatus } from '../../domain/types';
 import { colors, radius, spacing, type } from '../../theme/tokens';
 import { detailAvailability } from './copy';
@@ -25,6 +25,7 @@ type Props = {
   event: Event;
   status: EventStatus;
   nowMs: number;
+  deviceTimeZone: string;
 };
 
 function titleWord(value: string): string {
@@ -32,7 +33,8 @@ function titleWord(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export function DetailSections({ event, status, nowMs }: Props) {
+export function DetailSections({ event, status, nowMs, deviceTimeZone }: Props) {
+  const yours = formatYourTime(event, deviceTimeZone);
   const availability = detailAvailability(event, status);
   const bar = availabilityLabel(event, status);
   const symbol = TYPE_SYMBOLS[event.type] ?? TYPE_SYMBOLS.other;
@@ -64,6 +66,7 @@ export function DetailSections({ event, status, nowMs }: Props) {
         <Text style={styles.label}>When</Text>
         <Text style={styles.body}>{formatDetailDate(event)}</Text>
         <Text style={styles.sub}>{formatDetailTime(event, nowMs)}</Text>
+        {yours ? <Text style={styles.sub}>{yours}</Text> : null}
       </View>
       <View style={styles.section}>
         <Text style={styles.label}>Where</Text>
@@ -104,6 +107,7 @@ const styles = StyleSheet.create({
   },
   fallback: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
@@ -118,11 +122,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
   place: {
     color: colors.inkMuted,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
   },
   section: {
@@ -130,6 +136,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.inkSubtle,
+    fontFamily: type.sectionLabel.fontFamily,
     fontSize: type.sectionLabel.fontSize,
     fontWeight: type.sectionLabel.fontWeight,
     letterSpacing: type.sectionLabel.letterSpacing,
@@ -137,16 +144,19 @@ const styles = StyleSheet.create({
   },
   body: {
     color: colors.ink,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
   },
   headline: {
     color: colors.ink,
+    fontFamily: type.title.fontFamily,
     fontSize: type.title.fontSize,
     lineHeight: type.title.lineHeight,
     fontWeight: type.title.fontWeight,
   },
   sub: {
     color: colors.inkMuted,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
   },
 });

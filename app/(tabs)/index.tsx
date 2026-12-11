@@ -11,8 +11,10 @@ import { StateView } from '@/src/components/StateView';
 import { applyFilters, sortEvents, type SortKey } from '@/src/domain/filters';
 import { buildIndex } from '@/src/domain/search';
 import { cityOptions, statusCounts, typeOptions } from '@/src/domain/stats';
+import { withDayHeaders } from '@/src/domain/time';
 import type { Event, EventStatus } from '@/src/domain/types';
 import { noResultsBody } from '@/src/features/events/copy';
+import { DayHeader } from '@/src/features/events/DayHeader';
 import { FixedHeader } from '@/src/features/events/FixedHeader';
 import { ListHeader } from '@/src/features/events/ListHeader';
 import { useEventFilters } from '@/src/features/events/useEventFilters';
@@ -50,6 +52,16 @@ export default function EventsScreen() {
   const types = useMemo(() => typeOptions(events), [events]);
   const cities = useMemo(() => cityOptions(events), [events]);
   const cityName = cities.find((city) => city.id === state.cityId)?.name ?? null;
+  const listRows = useMemo(() => {
+    if (state.sort !== 'date') {
+      return rows.map((event) => ({ kind: 'event' as const, event }));
+    }
+    return withDayHeaders(rows, nowMs);
+  }, [rows, state.sort, nowMs]);
+  const stickyHeaderIndices = useMemo(
+    () => listRows.flatMap((row, index) => (row.kind === 'header' ? [index] : [])),
+    [listRows],
+  );
 
   const refresh = useCallback(() => {
     setNowMs(Date.now());
@@ -128,11 +140,17 @@ export default function EventsScreen() {
     body = (
       <FlashList
         testID="events-list"
-        data={rows}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <EventCard event={item} nowMs={nowMs} onPress={() => router.push(`/event/${item.id}`)} />
-        )}
+        data={listRows}
+        keyExtractor={(item) => (item.kind === 'header' ? item.key : item.event.id)}
+        getItemType={(item) => item.kind}
+        stickyHeaderIndices={stickyHeaderIndices}
+        renderItem={({ item }) =>
+          item.kind === 'header' ? (
+            <DayHeader title={item.title} />
+          ) : (
+            <EventCard event={item.event} nowMs={nowMs} onPress={() => router.push(`/event/${item.event.id}`)} />
+          )
+        }
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}
         ListEmptyComponent={

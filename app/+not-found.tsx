@@ -27,6 +27,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
     fontWeight: type.cardTitle.fontWeight,
   },
@@ -36,6 +37,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: colors.ink,
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
   },
 });

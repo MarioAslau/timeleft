@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEvents } from '@/src/api/useEvents';
 import { StateView } from '@/src/components/StateView';
 import { deriveStatus } from '@/src/domain/status';
+import { currentTimeZone } from '@/src/domain/time';
 import { DetailSections } from '@/src/features/event-detail/DetailSections';
 import { DetailSkeleton } from '@/src/features/event-detail/DetailSkeleton';
 import { shareEvent } from '@/src/lib/share';
@@ -67,7 +68,7 @@ export default function EventDetailScreen() {
   } else {
     body = (
       <ScrollView contentContainerStyle={styles.scroll}>
-        <DetailSections event={event} status={status} nowMs={nowMs} />
+        <DetailSections event={event} status={status} nowMs={nowMs} deviceTimeZone={currentTimeZone()} />
       </ScrollView>
     );
   }
@@ -114,6 +115,7 @@ const styles = StyleSheet.create({
   },
   back: {
     color: colors.ink,
+    fontFamily: type.body.fontFamily,
     fontSize: type.body.fontSize,
     fontWeight: '600',
   },
@@ -125,6 +127,7 @@ const styles = StyleSheet.create({
   },
   shareFallback: {
     color: colors.ink,
+    fontFamily: type.cardTitle.fontFamily,
     fontSize: type.cardTitle.fontSize,
   },
   scroll: {
@@ -141,6 +144,7 @@ const styles = StyleSheet.create({
   },
   shareLabel: {
     color: colors.surface,
+    fontFamily: type.bodySmall.fontFamily,
     fontSize: type.bodySmall.fontSize,
     fontWeight: '600',
   },

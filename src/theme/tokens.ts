@@ -39,29 +39,38 @@ export const radius = {
   chip: 22,
 } as const;
 
+const family = 'Inter';
+
 export const type = {
   title: {
+    fontFamily: family,
     fontSize: 30,
     lineHeight: 36,
     fontWeight: '700',
   },
   cardTitle: {
+    fontFamily: family,
     fontSize: 16,
     fontWeight: '600',
   },
   body: {
+    fontFamily: family,
     fontSize: 15,
   },
   bodySmall: {
+    fontFamily: family,
     fontSize: 14,
   },
   caption: {
+    fontFamily: family,
     fontSize: 13,
   },
   label: {
+    fontFamily: family,
     fontSize: 12,
   },
   sectionLabel: {
+    fontFamily: family,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',

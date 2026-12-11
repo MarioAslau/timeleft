@@ -13,6 +13,7 @@ import { normaliseEvents } from '../src/domain/normalise';
 import { buildIndex } from '../src/domain/search';
 import { statusCounts } from '../src/domain/stats';
 import { deriveStatus } from '../src/domain/status';
+import type { DayRow } from '../src/domain/time';
 import type { Event } from '../src/domain/types';
 import { colors } from '../src/theme/tokens';
 
@@ -57,7 +58,8 @@ function cardIds(): string[] {
 }
 
 function listData(): Event[] {
-  return screen.getByTestId('events-list').props.data as Event[];
+  const data = screen.getByTestId('events-list').props.data as DayRow<Event>[];
+  return data.flatMap((row) => (row.kind === 'event' ? [row.event] : []));
 }
 
 function insideList(node: { parent?: { props?: { testID?: string }; parent?: unknown } | null } | null): boolean {
@@ -279,5 +281,26 @@ describe('Events screen', () => {
     expect(screen.getByRole('button', { name: /^Upcoming,/, selected: true })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'All cities', selected: true })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Date', selected: true })).toBeTruthy();
+  });
+
+  it('sticks day headers on the date sort and drops them for spots left', async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_MS);
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+
+    const list = screen.getByTestId('events-list');
+    const data = list.props.data as DayRow<Event>[];
+    expect(data.some((row) => row.kind === 'header')).toBe(true);
+    expect(list.props.stickyHeaderIndices.length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Sun 13 Dec').length).toBeGreaterThan(0);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Spots left' }));
+    await waitFor(() => {
+      const next = screen.getByTestId('events-list').props.data as DayRow<Event>[];
+      expect(next.every((row) => row.kind === 'event')).toBe(true);
+    });
+    expect(screen.getByTestId('events-list').props.stickyHeaderIndices).toEqual([]);
+    expect(screen.queryByText('Sun 13 Dec')).toBeNull();
   });
 });

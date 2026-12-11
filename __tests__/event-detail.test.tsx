@@ -7,6 +7,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Share } from 'react-native';
 
 import EventDetailScreen from '../app/event/[id]';
+import * as time from '../src/domain/time';
 
 const mockRouter = {
   back: jest.fn(),
@@ -145,6 +146,19 @@ describe('Event detail', () => {
     expect(first).toContain('Dinner in Chamberí, Madrid · Sun 13 Dec, 18:30 Madrid time');
     expect(first).toContain('exp://127.0.0.1:8081/--/event/evt_1197');
     expect(share.mock.calls[0][0].url).toBeUndefined();
+  });
+
+  it('shows your time when the device zone differs', async () => {
+    jest.spyOn(time, 'currentTimeZone').mockReturnValue('Europe/London');
+    await renderDetail();
+    expect(await screen.findByText('17:30 your time (London)')).toBeTruthy();
+  });
+
+  it('hides your time when the device zone matches the event', async () => {
+    jest.spyOn(time, 'currentTimeZone').mockReturnValue('Europe/Madrid');
+    await renderDetail();
+    expect(await screen.findByText('18:30 Madrid time · in 2 days')).toBeTruthy();
+    expect(screen.queryByText(/your time/)).toBeNull();
   });
 
   it('goes back when the stack has history, and replaces the list when it does not', async () => {
