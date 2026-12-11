@@ -16,6 +16,8 @@ import { deriveStatus } from '../src/domain/status';
 import type { Event } from '../src/domain/types';
 import { colors } from '../src/theme/tokens';
 
+const mockPush = jest.fn();
+
 jest.mock('expo-router', () => {
   const React = require('react');
   return {
@@ -24,6 +26,9 @@ jest.mock('expo-router', () => {
         const cleanup = effect();
         return typeof cleanup === 'function' ? cleanup : undefined;
       }, [effect]);
+    },
+    router: {
+      push: (href: string) => mockPush(href),
     },
   };
 });
@@ -91,6 +96,7 @@ describe('Events screen', () => {
     pending.length = 0;
     global.fetch = fetchMock as typeof fetch;
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    mockPush.mockClear();
   });
 
   afterEach(async () => {
@@ -159,6 +165,16 @@ describe('Events screen', () => {
       screen.getByTestId('events-list').props.refreshControl.props.onRefresh();
     });
     await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(calls));
+  });
+
+  it('opens the detail route when a card is pressed', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(payload));
+    await renderScreen();
+    await waitFor(() => expect(cardIds().length).toBeGreaterThan(1));
+    const card = screen.getAllByTestId(/^event-card-/)[0];
+    if (!card) throw new Error('missing card');
+    await fireEvent.press(card);
+    expect(mockPush).toHaveBeenCalledWith(`/event/${String(card.props.testID).replace('event-card-', '')}`);
   });
 
   it('keeps the search field outside the list while typing', async () => {

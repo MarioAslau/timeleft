@@ -15,9 +15,10 @@ type Props = {
   fill: number;
   tone: AvailabilityTone;
   label: string;
+  height?: number;
 };
 
-export function CapacityBar({ fill, tone, label }: Props) {
+export function CapacityBar({ fill, tone, label, height = BAR_HEIGHT }: Props) {
   const dashed = tone === 'unknown';
   return (
     <View
@@ -25,13 +26,13 @@ export function CapacityBar({ fill, tone, label }: Props) {
       accessibilityRole="progressbar"
       accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(fill * 100) }}
-      style={[styles.track, dashed && styles.dashed]}
+      style={[styles.track, { height }, dashed && styles.dashed]}
       testID={dashed ? 'capacity-bar-dashed' : 'capacity-bar'}
     >
       {dashed ? null : (
         <View
           testID="capacity-fill"
-          style={[styles.fill, { width: `${Math.min(1, Math.max(0, fill)) * 100}%`, backgroundColor: FILL[tone] }]}
+          style={{ height, width: `${Math.min(1, Math.max(0, fill)) * 100}%`, backgroundColor: FILL[tone] }}
         />
       )}
     </View>
@@ -40,7 +41,6 @@ export function CapacityBar({ fill, tone, label }: Props) {
 
 const styles = StyleSheet.create({
   track: {
-    height: BAR_HEIGHT,
     borderRadius: radius.chip,
     backgroundColor: colors.skeleton,
     overflow: 'hidden',
@@ -50,8 +50,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: colors.borderStrong,
-  },
-  fill: {
-    height: BAR_HEIGHT,
   },
 });

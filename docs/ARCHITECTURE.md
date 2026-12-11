@@ -91,7 +91,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 - **Revisit when:** filters need to persist across launches or be shared through the URL.
 
 ### ADR-9: One route for the detail screen and the deep link
-- **Decision:** Expo Router's `app/event/[id].tsx` is both the detail screen and the deep-link target. There's no detail endpoint, so a cold-started link runs the same `useEvents()` query and looks the event up by ID. Back returns to the list (`unstable_settings.initialRouteName = '(tabs)'`).
+- **Decision:** Expo Router's `app/event/[id].tsx` is both the detail screen and the deep-link target. There's no detail endpoint, so a cold-started link runs the same `useEvents()` query and looks the event up by ID. Back returns to the list. On SDK 58 that anchor is `unstable_settings.anchor = '(tabs)'`. When the screen was opened with no history, back replaces the list route instead.
 - **Layout (as designed):**
   - **Top bar:** "‹ Events" back link, and a share icon button (`accessibilityLabel="Share event"`).
   - **Ended banner** for past events: "This event has ended · Details are shown for reference."
@@ -101,7 +101,7 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
   - **Availability:** a large headline ("41 spots left"), a bar, and "19 of 60 booked". For past events: headline "19 of 60 booked", subline "Bookings closed".
   - **Bottom button:** "Share with a friend". There's no Book button: booking is out of scope.
 - **Other states:** loading (skeleton) and "Event not found" ("This link may be out of date, or the event is no longer listed.", with a "Browse events" button).
-- **Share:** `Share.share` sends readable text on its own ("Dinner in Chamberí, Madrid · Sun 13 Dec, 18:30 Madrid time") plus `Linking.createURL('/event/<id>')`.
+- **Share:** `Share.share` sends one message: readable text ("Dinner in Chamberí, Madrid · Sun 13 Dec, 18:30 Madrid time") and, on the next line, `Linking.createURL('/event/<id>')`. The URL is not also passed as a separate `url` field, so iOS does not show it twice and Android still receives it.
 - **Trade-off:** In Expo Go the link is `exp://<LAN-IP>:8081/--/event/<id>`, so it only works on devices that can reach the dev server. A production build would use universal links / App Links (next steps).
 
 ### ADR-10: Only Expo Go-compatible dependencies
@@ -112,8 +112,8 @@ Event discovery screen for a React Native + Expo app. Scope is a 2-hour take-hom
 ### ADR-11: Testing strategy
 - **Domain unit tests (Jest):** normalisation (one test per rule), status, availability (including every label string), time formatting, search, filters/sort and stats. Fixtures are the real bad records copied from the payload.
 - **Contract test:** run `normaliseEvents` over the committed real payload and assert 1,200 in, 1,192 out, plus the issue counts by kind.
-- **Screen tests (RNTL):** the list's loading, error, empty and populated states, plus typing "brixton", toggling Past, choosing London, and clearing filters. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
-- **Not tested, and why:** navigation, deep links and share are verified by hand with commands in the README. E2E testing (Maestro) is a next step.
+- **Screen tests (RNTL):** the list's loading, error, empty and populated states, plus typing "brixton", toggling Past, choosing London, and clearing filters. The detail screen's copy is tested the same way: an upcoming event, a past event, and the two missing ids. FlashList is mocked as FlatList in the Jest setup, because FlashList renders no rows without a layout.
+- **Not tested, and why:** the cold-start URL and the native share sheet are verified by hand with commands in the README. E2E testing (Maestro) is a next step.
 
 ### ADR-12: Design tokens from the Timeleft palette
 - **Decision:** All colours live in `src/theme/tokens.ts`; components never use raw hex values. Brand accents each carry **one** meaning. Where a raw brand colour fails 4.5:1 contrast as text, a darker shade of the same hue is used for text only.
