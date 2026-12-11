@@ -1,6 +1,6 @@
 # feat(events): show the event list and cards
 
-Branch: `feat/T4-list`
+Branch: `feat/T4-hooking-up-data`
 Base: `main`
 
 ## Description
